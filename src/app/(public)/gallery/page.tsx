@@ -6,7 +6,7 @@ import { GalleryGridWithLightbox } from "@/components/GalleryGridWithLightbox";
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "A visual archive of workshops, webinars, seminars, conferences, and community activities from iCB Regional Student Group Pakistan.",
+    "A visual archive of workshops, webinars, seminars, conferences, and community activities from ISCB-SC RSG Pakistan.",
 };
 
 async function GalleryContent() {

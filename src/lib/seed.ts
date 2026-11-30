@@ -28,7 +28,7 @@ async function seed() {
     process.env.ADMIN_SEED_EMAIL || "admin@icbrsgpakistan.org";
   const adminPassword =
     process.env.ADMIN_SEED_PASSWORD || "ChangeThisStrongPassword123!";
-  const adminName = process.env.ADMIN_SEED_NAME || "iCB RSG Administrator";
+  const adminName = process.env.ADMIN_SEED_NAME || "ISCB-SC RSG Pakistan Administrator";
 
   const existingAdmin = await Admin.findOne({ email: adminEmail.toLowerCase() });
   if (!existingAdmin) {

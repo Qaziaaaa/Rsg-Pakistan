@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { connectDB, isDatabaseConfigured } from "@/lib/db";
 import { SiteSettings } from "@/models/SiteSettings";
 import { getAdminSession } from "@/lib/auth";
@@ -55,6 +56,7 @@ export async function PUT(request: Request) {
       { new: true, upsert: true }
     ).lean();
 
+    revalidatePath("/", "layout");
     return NextResponse.json({ settings: updated });
   } catch (error) {
     console.error("PUT /api/settings error:", error);

@@ -19,7 +19,7 @@ const EMPTY_FORM = {
   excerpt: "",
   content: "",
   category: "Bioinformatics" as BlogCategory,
-  author: "iCB RSG Pakistan Editorial",
+  author: "ISCB-SC RSG Pakistan Editorial",
   status: "published" as PublicationStatus,
   featuredImage: { url: "", publicId: "" },
 };

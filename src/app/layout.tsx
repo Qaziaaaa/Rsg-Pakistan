@@ -26,17 +26,17 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "iCB Regional Student Group Pakistan | Bioinformatics Community",
-    template: "%s | iCB Regional Student Group Pakistan",
+    default: "ISCB-SC RSG Pakistan | Bioinformatics Community",
+    template: "%s | ISCB-SC RSG Pakistan",
   },
   description:
-    "iCB Regional Student Group Pakistan is a student-focused bioinformatics community dedicated to learning, scientific engagement, webinars, workshops, and collaboration across Pakistan.",
+    "ISCB-SC RSG Pakistan is a student-focused bioinformatics community dedicated to learning, scientific engagement, webinars, workshops, and collaboration across Pakistan.",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: "iCB Regional Student Group Pakistan",
-    title: "iCB Regional Student Group Pakistan | Where Biology Meets Data",
+    siteName: "ISCB-SC RSG Pakistan",
+    title: "ISCB-SC RSG Pakistan | Where Biology Meets Data",
     description:
       "Bringing together curious minds, emerging researchers, and future innovators to explore bioinformatics across Pakistan.",
   },

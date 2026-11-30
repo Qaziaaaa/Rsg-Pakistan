@@ -10,8 +10,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsDTO = {
   contactEmail: "rsg.pakistan.connect@gmail.com",
   joinCommunityUrl: "https://whatsapp.com/channel/0029Vb1WrIUC1FuLa4WHdv2v",
   footerDescription:
-    "ISCB Regional Student Group Pakistan is a student-led bioinformatics and computational biology community affiliated with the ISCB Student Council.",
-  organizationTagline: "ISCB REGIONAL STUDENT GROUP | PAKISTAN",
+    "ISCB-SC RSG Pakistan is a student-led bioinformatics and computational biology community affiliated with the ISCB Student Council.",
+  organizationTagline: "ISCB-SC RSG PAKISTAN",
   socialLinks: {
     linkedin: "https://www.linkedin.com/company/rsg-pakistan/",
     instagram: "https://www.instagram.com/rsgpakistan?igsh=em5wOHg3c2hlZGpi",
@@ -25,7 +25,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsDTO = {
 export const SAMPLE_ANNOUNCEMENTS: AnnouncementDTO[] = [
   {
     _id: "sample-ann-1",
-    title: "Welcome to the iCB Regional Student Group Pakistan Prototype",
+    title: "Welcome to ISCB-SC RSG Pakistan",
     content:
       "Explore our upcoming bioinformatics webinars, student workshops, and community articles. Connect with us to participate or collaborate.",
     isPublished: true,
@@ -160,7 +160,7 @@ export const SAMPLE_BLOGS: BlogDTO[] = [
       publicId: "",
     },
     category: "Community Stories",
-    author: "iCB RSG Pakistan",
+    author: "ISCB-SC RSG Pakistan",
     status: "published",
     publishedAt: "2026-10-25T10:00:00.000Z",
     createdAt: "2026-10-25T10:00:00.000Z",

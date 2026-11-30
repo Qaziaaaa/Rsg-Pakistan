@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Globe } from "lucide-react";
+import { ArrowRight, Globe, GraduationCap, MapPin } from "lucide-react";
+import { ChapterImage } from "@/components/ChapterImage";
+import { UNIVERSITY_CHAPTERS } from "@/lib/chapters";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "About ISCB Regional Student Group Pakistan — our affiliation with the ISCB Student Council, mission, vision, activities, and leadership team.",
+    "About ISCB-SC RSG Pakistan — our affiliation with the ISCB Student Council, mission, vision, activities, and leadership team.",
 };
 
 const CORE_PILLARS = [
@@ -93,15 +95,16 @@ export default function AboutPage() {
       <section className="bg-molecular-pattern border-b border-[#087A35]/10 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <span className="inline-flex items-center rounded-full border border-[#087A35]/20 bg-white px-4 py-1.5 text-xs font-bold tracking-widest text-[#087A35] uppercase">
-            ISCB Student Council · RSG Pakistan
+            ISCB-SC RSG Pakistan
           </span>
           <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-[#111111] sm:text-5xl">
-            About RSG Pakistan
+            About ISCB-SC RSG Pakistan
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[#6B7280] sm:text-lg">
             Affiliated with the International Society for Computational Biology
-            (ISCB) Student Council, RSG Pakistan is a student-led community
-            bridging biology, computing, and collaborative scientific discovery.
+            (ISCB) Student Council, ISCB-SC RSG Pakistan is a student-led
+            community bridging biology, computing, and collaborative scientific
+            discovery.
           </p>
         </div>
       </section>
@@ -245,6 +248,68 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* University Chapters & Academic Presence */}
+      <section
+        id="chapters"
+        className="border-t border-[#087A35]/10 bg-[#F7F9F7] py-20 sm:py-24"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold tracking-widest text-[#087A35] uppercase">
+              Campus Network
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
+              University Chapters Across Pakistan
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-[#6B7280] sm:text-lg">
+              Our student chapters and campus representatives connect life
+              science and computing students across leading Pakistani
+              universities through local sessions and national collaborations.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {UNIVERSITY_CHAPTERS.map((chapter) => (
+              <div
+                key={chapter.university}
+                className="clay-card flex h-full flex-col overflow-hidden rounded-2xl border border-[#087A35]/15 bg-white hover:bg-[#EAF4EC]/40"
+              >
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EAF4EC]">
+                  <ChapterImage
+                    src={chapter.image}
+                    alt={`${chapter.fullName} campus`}
+                    label={chapter.university}
+                  />
+                  <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full border border-[#087A35]/20 bg-white/95 px-3 py-1 text-xs font-semibold text-[#064421] shadow-xs backdrop-blur-xs">
+                    <MapPin className="h-3 w-3 text-[#087A35]" aria-hidden="true" />
+                    {chapter.city}
+                  </span>
+                </div>
+
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <div className="flex items-center gap-2.5">
+                      <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#087A35]/20 bg-[#EAF4EC] text-[#087A35]">
+                        <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                      </div>
+                      <h3 className="text-lg font-bold text-[#111111]">
+                        {chapter.university}
+                      </h3>
+                    </div>
+                    <p className="mt-1.5 text-xs font-medium text-[#6B7280]">
+                      {chapter.fullName}
+                    </p>
+                  </div>
+                  <p className="mt-4 border-t border-[#087A35]/10 pt-3 text-sm font-medium text-[#087A35]">
+                    {chapter.focus}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Leadership & 2026 Cabinet */}
       <section
         id="team"
@@ -256,7 +321,7 @@ export default function AboutPage() {
               Leadership &amp; Team
             </p>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
-              The Minds Driving RSG Pakistan
+              The Minds Driving ISCB-SC RSG Pakistan
             </h2>
             <p className="mt-3 text-base text-[#6B7280]">
               Guided by faculty mentorship, our steering committee, and the 2026
@@ -327,7 +392,7 @@ export default function AboutPage() {
 
             <div className="lg:col-span-8">
               <h3 className="text-xs font-bold tracking-widest text-[#064421] uppercase">
-                RSG Pakistan 2026 Cabinet
+                ISCB-SC RSG Pakistan 2026 Cabinet
               </h3>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {CABINET_2026.map((member) => (

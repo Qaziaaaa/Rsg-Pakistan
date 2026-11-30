@@ -33,11 +33,11 @@ const SiteSettingsSchema = new Schema<ISiteSettings>(
     footerDescription: {
       type: String,
       default:
-        "iCB Regional Student Group Pakistan is a student-focused bioinformatics community dedicated to learning, scientific engagement, and collaboration.",
+        "ISCB-SC RSG Pakistan is a student-focused bioinformatics community dedicated to learning, scientific engagement, and collaboration.",
     },
     organizationTagline: {
       type: String,
-      default: "iCB REGIONAL STUDENT GROUP | PAKISTAN",
+      default: "ISCB-SC RSG PAKISTAN",
     },
     socialLinks: {
       linkedin: { type: String, default: "" },

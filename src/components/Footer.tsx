@@ -22,14 +22,14 @@ export function Footer({ settings }: { settings: SiteSettingsDTO }) {
             <Link href="/" className="inline-flex items-center gap-3">
               <Image
                 src="/logo.png"
-                alt="iCB Regional Student Group Pakistan"
+                alt="ISCB-SC RSG Pakistan"
                 width={52}
                 height={52}
                 className="h-13 w-13 rounded-full border border-[#087A35]/15 bg-white p-0.5 object-contain shadow-xs"
               />
               <div>
                 <p className="text-base font-bold text-[#111111]">
-                  iCB Regional Student Group Pakistan
+                  ISCB-SC RSG Pakistan
                 </p>
                 <p className="text-xs font-semibold tracking-wider text-[#087A35] uppercase">
                   Bioinformatics Student Community
@@ -129,7 +129,7 @@ export function Footer({ settings }: { settings: SiteSettingsDTO }) {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#087A35]/12 pt-8 text-xs text-[#6B7280] sm:flex-row">
-          <p>© 2026 iCB Regional Student Group Pakistan. All rights reserved.</p>
+          <p>© 2026 ISCB-SC RSG Pakistan. All rights reserved.</p>
           <Link href="/admin" className="transition-colors hover:text-[#087A35]">
             Admin Portal
           </Link>

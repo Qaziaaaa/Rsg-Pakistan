@@ -47,7 +47,7 @@ export default function AdminLoginPage() {
         <div className="flex flex-col items-center text-center">
           <Image
             src="/logo.png"
-            alt="iCB Regional Student Group Pakistan"
+            alt="ISCB-SC RSG Pakistan"
             width={72}
             height={72}
             className="h-18 w-18 rounded-full border border-[#087A35]/15 bg-white p-1 object-contain shadow-xs"
@@ -56,7 +56,7 @@ export default function AdminLoginPage() {
             Admin Sign In
           </h1>
           <p className="mt-1 text-sm text-[#6B7280]">
-            iCB Regional Student Group Pakistan
+            ISCB-SC RSG Pakistan
           </p>
         </div>
 

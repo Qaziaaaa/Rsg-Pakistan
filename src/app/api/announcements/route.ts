@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { connectDB, isDatabaseConfigured } from "@/lib/db";
 import { Announcement } from "@/models/Announcement";
 import { getAdminSession } from "@/lib/auth";
@@ -62,6 +63,7 @@ export async function POST(request: Request) {
 
     await connectDB();
     const created = await Announcement.create(parsed.data);
+    revalidatePath("/");
     return NextResponse.json({ announcement: created }, { status: 201 });
   } catch (error) {
     console.error("POST /api/announcements error:", error);

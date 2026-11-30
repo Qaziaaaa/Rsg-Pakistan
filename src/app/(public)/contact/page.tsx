@@ -7,7 +7,7 @@ import { ContactForm } from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Get in touch with iCB Regional Student Group Pakistan for collaborations, events, or community inquiries.",
+    "Get in touch with ISCB-SC RSG Pakistan for collaborations, events, or community inquiries.",
 };
 
 async function ContactDetails() {

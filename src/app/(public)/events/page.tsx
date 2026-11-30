@@ -10,7 +10,7 @@ import { EventCard } from "@/components/EventCard";
 export const metadata: Metadata = {
   title: "Events",
   description:
-    "Explore upcoming and past webinars, workshops, seminars, and community events organized by iCB Regional Student Group Pakistan.",
+    "Explore upcoming and past webinars, workshops, seminars, and community events organized by ISCB-SC RSG Pakistan.",
 };
 
 const CATEGORIES = [

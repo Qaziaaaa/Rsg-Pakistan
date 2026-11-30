@@ -7,7 +7,7 @@ import { BlogCard } from "@/components/BlogCard";
 export const metadata: Metadata = {
   title: "Blogs & News",
   description:
-    "Read educational articles, scientific perspectives, tutorials, and community updates from iCB Regional Student Group Pakistan.",
+    "Read educational articles, scientific perspectives, tutorials, and community updates from ISCB-SC RSG Pakistan.",
 };
 
 const CATEGORIES = [

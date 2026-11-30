@@ -51,14 +51,14 @@ export function AdminSidebar({
         <div className="flex items-center gap-3 border-b border-[#EAF4EC] px-5 py-5">
           <Image
             src="/logo.png"
-            alt="iCB RSG Pakistan"
+            alt="ISCB-SC RSG Pakistan"
             width={40}
             height={40}
             className="h-10 w-10 rounded-full border border-[#087A35]/15 bg-white p-0.5 object-contain"
           />
           <div className="min-w-0">
             <p className="truncate text-sm font-bold text-[#111111]">
-              iCB RSG Admin
+              ISCB-SC RSG Admin
             </p>
             <p className="truncate text-xs text-[#087A35]">{adminName}</p>
           </div>
@@ -116,7 +116,7 @@ export function AdminSidebar({
       {/* Mobile Header */}
       <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[#087A35]/15 bg-white px-4 py-3 lg:hidden">
         <div className="flex items-center gap-2.5">
-          <Image src="/logo.png" alt="iCB RSG" width={34} height={34} className="rounded-full border border-[#087A35]/15 bg-white p-0.5 object-contain" />
+          <Image src="/logo.png" alt="ISCB-SC RSG Pakistan" width={34} height={34} className="rounded-full border border-[#087A35]/15 bg-white p-0.5 object-contain" />
           <span className="text-sm font-bold text-[#111111]">Admin Dashboard</span>
         </div>
         <button

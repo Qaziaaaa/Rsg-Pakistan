@@ -8,7 +8,7 @@ async function PublicShell({ children }: { children: React.ReactNode }) {
   const settings = await getSiteSettings();
   return (
     <>
-      <Navbar joinCommunityUrl={settings.joinCommunityUrl} />
+      <Navbar />
       <main className="flex-1">{children}</main>
       <Footer settings={settings} />
     </>

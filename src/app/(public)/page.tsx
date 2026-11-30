@@ -7,20 +7,27 @@ import {
   Sprout,
   ArrowRight,
   Calendar,
+  GraduationCap,
+  MapPin,
+  Megaphone,
 } from "lucide-react";
 import {
+  getPublishedAnnouncements,
   getPublishedBlogs,
   getGalleryImages,
   getSiteSettings,
   getUpcomingEvents,
 } from "@/lib/data";
+import { UNIVERSITY_CHAPTERS } from "@/lib/chapters";
 import { EventCard } from "@/components/EventCard";
 import { BlogCard } from "@/components/BlogCard";
 import { MotionReveal } from "@/components/MotionReveal";
+import { ChapterImage } from "@/components/ChapterImage";
 
 async function HomeDynamicSections() {
-  const [upcomingEvents, blogsRes, galleryRes, settings] =
+  const [announcements, upcomingEvents, blogsRes, galleryRes, settings] =
     await Promise.all([
+      getPublishedAnnouncements(),
       getUpcomingEvents(3),
       getPublishedBlogs({ limit: 3 }),
       getGalleryImages({ limit: 6 }),
@@ -29,16 +36,45 @@ async function HomeDynamicSections() {
 
   const latestBlogs = blogsRes.blogs;
   const activityImages = galleryRes.images;
-  const isExternalJoin = settings.joinCommunityUrl.startsWith("http");
 
   return (
     <>
+      {/* ANNOUNCEMENT BANNER */}
+      {announcements.length > 0 && (
+        <section
+          aria-label="Community announcements"
+          className="border-b border-[#087A35]/15 bg-[#EAF4EC]/85"
+        >
+          <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-2.5 sm:items-center">
+                <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#087A35] text-white sm:mt-0">
+                  <Megaphone className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+                <p className="text-sm text-[#064421]">
+                  <span className="font-bold">{announcements[0].title}:</span>{" "}
+                  <span className="text-[#111111]/85">
+                    {announcements[0].content}
+                  </span>
+                </p>
+              </div>
+              <Link
+                href="/events"
+                className="shrink-0 text-xs font-bold tracking-wide text-[#087A35] uppercase hover:underline"
+              >
+                View Updates →
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* SECTION 1: HERO */}
       <section className="bg-molecular-pattern relative overflow-hidden border-b border-[#087A35]/10">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-22 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-24">
           <div className="lg:col-span-6">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#087A35]/20 bg-white px-4 py-1.5 text-xs font-bold tracking-widest text-[#087A35] uppercase shadow-xs">
-              {settings.organizationTagline || "iCB REGIONAL STUDENT GROUP | PAKISTAN"}
+              {settings.organizationTagline || "ISCB-SC RSG PAKISTAN"}
             </span>
 
             <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-[#111111] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
@@ -63,6 +99,33 @@ async function HomeDynamicSections() {
                 Discover Upcoming Events
               </Link>
             </div>
+
+            <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-[#087A35]/15 pt-7 sm:max-w-md">
+              <div>
+                <dt className="text-xs font-semibold tracking-wider text-[#6B7280] uppercase">
+                  Members
+                </dt>
+                <dd className="mt-1 text-2xl font-extrabold text-[#111111] sm:text-3xl">
+                  500<span className="text-[#087A35]">+</span>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-semibold tracking-wider text-[#6B7280] uppercase">
+                  Events
+                </dt>
+                <dd className="mt-1 text-2xl font-extrabold text-[#111111] sm:text-3xl">
+                  25<span className="text-[#087A35]">+</span>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-semibold tracking-wider text-[#6B7280] uppercase">
+                  Universities
+                </dt>
+                <dd className="mt-1 text-2xl font-extrabold text-[#111111] sm:text-3xl">
+                  15<span className="text-[#087A35]">+</span>
+                </dd>
+              </div>
+            </dl>
           </div>
 
           <div className="lg:col-span-6">
@@ -281,149 +344,73 @@ async function HomeDynamicSections() {
         </div>
       </section>
 
-      {/* CORE LEADERSHIP SECTION */}
+      {/* SECTION 6: UNIVERSITY CHAPTERS OVERVIEW */}
       <section className="bg-white border-t border-[#087A35]/10 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <p className="text-xs font-bold tracking-widest text-[#087A35] uppercase">
-                Core Leadership
+                Campus Network
               </p>
               <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
-                The People Behind RSG Pakistan
+                University Chapters Across Pakistan
               </h2>
               <p className="mt-3 text-base leading-relaxed text-[#6B7280] sm:text-lg">
-                Guided by academic mentorship and dedicated student leadership
-                building Pakistan&apos;s computational biology community.
+                Student-led chapters bringing bioinformatics workshops, study
+                circles, and scientific collaboration to campuses nationwide.
               </p>
             </div>
-            <Link href="/about#team" className="btn-clay-secondary shrink-0 px-5 py-3 text-sm">
-              Meet the Full Team
+            <Link
+              href="/about#chapters"
+              className="btn-clay-secondary shrink-0 px-5 py-3 text-sm"
+            >
+              Explore All Chapters
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {[
-              {
-                name: "Dr. Safee Ullah Chaudhary",
-                role: "Faculty Advisor",
-                affiliation: "Associate Professor at LUMS",
-                image: "/team/placeholder.svg",
-              },
-              {
-                name: "Javaria Bahadur",
-                role: "President",
-                affiliation: "Virtual University of Pakistan",
-                image: "/team/javaria.jpg",
-              },
-              {
-                name: "Hadia Afzal",
-                role: "General Secretary",
-                affiliation: "NUST Islamabad",
-                image: "/team/hadia.jpg",
-              },
-            ].map((leader) => (
-              <div
-                key={leader.name}
-                className="clay-card flex items-center gap-5 rounded-2xl border border-[#087A35]/15 bg-[#F7F9F7] p-6 hover:bg-[#EAF4EC]/50"
-              >
-                <Image
-                  src={leader.image}
-                  alt={leader.name}
-                  width={80}
-                  height={80}
-                  className="h-20 w-20 shrink-0 rounded-full border-2 border-[#087A35]/20 bg-white object-cover"
-                />
-                <div className="min-w-0">
-                  <p className="text-xs font-bold tracking-wider text-[#087A35] uppercase">
-                    {leader.role}
-                  </p>
-                  <h3 className="mt-1 text-lg font-bold text-[#111111]">
-                    {leader.name}
-                  </h3>
-                  <p className="mt-0.5 text-sm text-[#6B7280]">
-                    {leader.affiliation}
-                  </p>
+            {UNIVERSITY_CHAPTERS.slice(0, 3).map((chapter, idx) => (
+              <MotionReveal key={chapter.university} delay={idx * 0.06}>
+                <div className="clay-card flex h-full flex-col overflow-hidden rounded-2xl border border-[#087A35]/15 bg-[#F7F9F7] hover:bg-[#EAF4EC]/40">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EAF4EC]">
+                    <ChapterImage
+                      src={chapter.image}
+                      alt={`${chapter.fullName} campus`}
+                      label={chapter.university}
+                    />
+                    <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full border border-[#087A35]/20 bg-white/95 px-3 py-1 text-xs font-semibold text-[#064421] shadow-xs backdrop-blur-xs">
+                      <MapPin className="h-3 w-3 text-[#087A35]" aria-hidden="true" />
+                      {chapter.city}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <div className="flex items-center gap-2.5">
+                        <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#087A35]/20 bg-white text-[#087A35]">
+                          <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                        </div>
+                        <h3 className="text-lg font-bold text-[#111111]">
+                          {chapter.university}
+                        </h3>
+                      </div>
+                      <p className="mt-1.5 text-xs font-medium text-[#6B7280]">
+                        {chapter.fullName}
+                      </p>
+                    </div>
+                    <p className="mt-4 border-t border-[#087A35]/10 pt-3 text-sm font-medium text-[#087A35]">
+                      {chapter.focus}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </MotionReveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CORE LEADERSHIP SECTION */}
-      <section className="bg-white border-t border-[#087A35]/10 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold tracking-widest text-[#087A35] uppercase">
-                Core Leadership
-              </p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
-                The People Behind RSG Pakistan
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-[#6B7280] sm:text-lg">
-                Guided by academic mentorship and dedicated student leadership
-                building Pakistan&apos;s computational biology community.
-              </p>
-            </div>
-            <Link href="/about#team" className="btn-clay-secondary shrink-0 px-5 py-3 text-sm">
-              Meet the Full Team
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {[
-              {
-                name: "Dr. Safee Ullah Chaudhary",
-                role: "Faculty Advisor",
-                affiliation: "Associate Professor at LUMS",
-                image: "/team/placeholder.svg",
-              },
-              {
-                name: "Javaria Bahadur",
-                role: "President",
-                affiliation: "Virtual University of Pakistan",
-                image: "/team/javaria.jpg",
-              },
-              {
-                name: "Hadia Afzal",
-                role: "General Secretary",
-                affiliation: "NUST Islamabad",
-                image: "/team/hadia.jpg",
-              },
-            ].map((leader) => (
-              <div
-                key={leader.name}
-                className="clay-card flex items-center gap-5 rounded-2xl border border-[#087A35]/15 bg-[#F7F9F7] p-6 hover:bg-[#EAF4EC]/50"
-              >
-                <Image
-                  src={leader.image}
-                  alt={leader.name}
-                  width={80}
-                  height={80}
-                  className="h-20 w-20 shrink-0 rounded-full border-2 border-[#087A35]/20 bg-white object-cover"
-                />
-                <div className="min-w-0">
-                  <p className="text-xs font-bold tracking-wider text-[#087A35] uppercase">
-                    {leader.role}
-                  </p>
-                  <h3 className="mt-1 text-lg font-bold text-[#111111]">
-                    {leader.name}
-                  </h3>
-                  <p className="mt-0.5 text-sm text-[#6B7280]">
-                    {leader.affiliation}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 6: COMMUNITY CALL TO ACTION */}
+      {/* SECTION 7: COMMUNITY CALL TO ACTION */}
       <section className="bg-molecular-dark py-20 text-white sm:py-24">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
@@ -432,29 +419,23 @@ async function HomeDynamicSections() {
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#EAF4EC]/90 sm:text-lg">
             Whether you&apos;re exploring bioinformatics for the first time or
             already building your knowledge in the field, there&apos;s always
-            something new to discover. Connect with a community that values
-            curiosity, learning, and collaboration.
+            something new to discover through our sessions, workshops, and
+            university network.
           </p>
-          <div className="mt-9 flex justify-center">
-            {isExternalJoin ? (
-              <a
-                href={settings.joinCommunityUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-clay-secondary px-8 py-4 text-base"
-              >
-                Join Our Community
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            ) : (
-              <Link
-                href={settings.joinCommunityUrl || "/contact"}
-                className="btn-clay-secondary px-8 py-4 text-base"
-              >
-                Join Our Community
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            )}
+          <div className="mt-9 flex flex-wrap justify-center gap-4">
+            <Link
+              href="/events"
+              className="btn-clay-secondary px-8 py-4 text-base"
+            >
+              Explore Upcoming Events
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/contact"
+              className="btn-clay-primary px-8 py-4 text-base"
+            >
+              Contact Us
+            </Link>
           </div>
         </div>
       </section>

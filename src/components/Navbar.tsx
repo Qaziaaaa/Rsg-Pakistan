@@ -15,10 +15,9 @@ const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function Navbar({ joinCommunityUrl }: { joinCommunityUrl: string }) {
+export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const isExternal = joinCommunityUrl.startsWith("http");
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#087A35]/12 bg-white/95 backdrop-blur-md">
@@ -29,7 +28,7 @@ export function Navbar({ joinCommunityUrl }: { joinCommunityUrl: string }) {
         >
           <Image
             src="/logo.png"
-            alt="iCB Regional Student Group Pakistan"
+            alt="ISCB-SC RSG Pakistan"
             width={44}
             height={44}
             priority
@@ -37,10 +36,10 @@ export function Navbar({ joinCommunityUrl }: { joinCommunityUrl: string }) {
           />
           <div className="flex flex-col leading-tight">
             <span className="text-sm font-bold tracking-tight text-[#111111] sm:text-base">
-              iCB Regional Student Group
+              ISCB-SC RSG Pakistan
             </span>
             <span className="text-xs font-semibold tracking-wider text-[#087A35] uppercase">
-              Pakistan
+              Bioinformatics Community
             </span>
           </div>
         </Link>
@@ -69,20 +68,9 @@ export function Navbar({ joinCommunityUrl }: { joinCommunityUrl: string }) {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          {isExternal ? (
-            <a
-              href={joinCommunityUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-clay-primary px-5 py-2.5 text-sm"
-            >
-              Join the Community
-            </a>
-          ) : (
-            <Link href={joinCommunityUrl || "/contact"} className="btn-clay-primary px-5 py-2.5 text-sm">
-              Join the Community
-            </Link>
-          )}
+          <Link href="/contact" className="btn-clay-primary px-5 py-2.5 text-sm">
+            Get in Touch
+          </Link>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -127,25 +115,13 @@ export function Navbar({ joinCommunityUrl }: { joinCommunityUrl: string }) {
             );
           })}
           <div className="mt-3 pt-3 border-t border-[#EAF4EC]">
-            {isExternal ? (
-              <a
-                href={joinCommunityUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileOpen(false)}
-                className="btn-clay-primary w-full px-5 py-3 text-center text-sm"
-              >
-                Join the Community
-              </a>
-            ) : (
-              <Link
-                href={joinCommunityUrl || "/contact"}
-                onClick={() => setMobileOpen(false)}
-                className="btn-clay-primary w-full px-5 py-3 text-center text-sm"
-              >
-                Join the Community
-              </Link>
-            )}
+            <Link
+              href="/contact"
+              onClick={() => setMobileOpen(false)}
+              className="btn-clay-primary w-full px-5 py-3 text-center text-sm"
+            >
+              Get in Touch
+            </Link>
           </div>
         </nav>
       </div>

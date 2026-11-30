@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/db";
 import { Announcement } from "@/models/Announcement";
@@ -39,6 +40,7 @@ export async function PATCH(
         { status: 404 }
       );
     }
+    revalidatePath("/");
     return NextResponse.json({ announcement: updated });
   } catch (error) {
     console.error("PATCH /api/announcements/[id] error:", error);
@@ -72,6 +74,7 @@ export async function DELETE(
         { status: 404 }
       );
     }
+    revalidatePath("/");
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("DELETE /api/announcements/[id] error:", error);

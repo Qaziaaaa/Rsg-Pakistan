@@ -26,6 +26,7 @@ function serializeDoc<T>(doc: unknown): T {
 }
 
 export async function getSiteSettings(): Promise<SiteSettingsDTO> {
+  await connection();
   if (!isDatabaseConfigured()) {
     return DEFAULT_SITE_SETTINGS;
   }
@@ -40,6 +41,7 @@ export async function getSiteSettings(): Promise<SiteSettingsDTO> {
 }
 
 export async function getPublishedAnnouncements(): Promise<AnnouncementDTO[]> {
+  await connection();
   if (!isDatabaseConfigured()) {
     return SAMPLE_ANNOUNCEMENTS;
   }
@@ -60,6 +62,7 @@ export async function getPublishedEvents(options?: {
   limit?: number;
   category?: string;
 }): Promise<{ events: EventDTO[]; total: number }> {
+  await connection();
   const page = Math.max(1, options?.page ?? 1);
   const limit = Math.max(1, Math.min(50, options?.limit ?? 20));
   const category = options?.category;
@@ -120,6 +123,7 @@ export async function getUpcomingEvents(limit = 3): Promise<EventDTO[]> {
 }
 
 export async function getEventBySlug(slug: string): Promise<EventDTO | null> {
+  await connection();
   if (!isDatabaseConfigured()) {
     return SAMPLE_EVENTS.find((e) => e.slug === slug) ?? null;
   }
@@ -138,6 +142,7 @@ export async function getPublishedBlogs(options?: {
   limit?: number;
   category?: string;
 }): Promise<{ blogs: BlogDTO[]; total: number }> {
+  await connection();
   const page = Math.max(1, options?.page ?? 1);
   const limit = Math.max(1, Math.min(50, options?.limit ?? 12));
   const category = options?.category;
@@ -174,6 +179,7 @@ export async function getPublishedBlogs(options?: {
 }
 
 export async function getBlogBySlug(slug: string): Promise<BlogDTO | null> {
+  await connection();
   if (!isDatabaseConfigured()) {
     return SAMPLE_BLOGS.find((b) => b.slug === slug) ?? null;
   }
@@ -192,6 +198,7 @@ export async function getGalleryImages(options?: {
   limit?: number;
   album?: string;
 }): Promise<{ images: GalleryImageDTO[]; total: number }> {
+  await connection();
   const page = Math.max(1, options?.page ?? 1);
   const limit = Math.max(1, Math.min(60, options?.limit ?? 24));
   const album = options?.album;

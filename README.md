@@ -1,6 +1,6 @@
 # iCB Regional Student Group Pakistan
 
-Official community website prototype for **iCB Regional Student Group Pakistan**, a student-focused bioinformatics community dedicated to learning, scientific engagement, webinars, workshops, and collaboration across Pakistan.
+Official community website prototype for **iCB Regional Student Group Pakistan(RSG)**, a student-focused bioinformatics community dedicated to learning, scientific engagement, webinars, workshops, and collaboration across Pakistan.
 
 ## Tech Stack
 

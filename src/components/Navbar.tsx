@@ -55,9 +55,10 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={active ? "page" : undefined}
                 className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
                   active
-                    ? "bg-[#EAF4EC] font-semibold text-[#064421]"
+                    ? "bg-[#EAF4EC] font-semibold text-[#064421] ring-1 ring-[#087A35]/20"
                     : "text-[#111111]/80 hover:bg-[#F7F9F7] hover:text-[#087A35]"
                 }`}
               >
@@ -103,10 +104,11 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={active ? "page" : undefined}
                 onClick={() => setMobileOpen(false)}
                 className={`rounded-xl px-4 py-3 text-base font-medium transition-colors ${
                   active
-                    ? "bg-[#EAF4EC] font-semibold text-[#064421]"
+                    ? "bg-[#EAF4EC] font-semibold text-[#064421] ring-1 ring-[#087A35]/20"
                     : "text-[#111111] hover:bg-[#F7F9F7]"
                 }`}
               >

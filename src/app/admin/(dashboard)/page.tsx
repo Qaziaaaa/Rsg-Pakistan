@@ -123,7 +123,7 @@ export default function AdminOverviewPage() {
               </div>
             </div>
             <p className="mt-3 text-3xl font-extrabold text-[#111111]">
-              {loading ? "—" : card.value}
+              {loading ? "..." : card.value}
             </p>
           </Link>
         ))}

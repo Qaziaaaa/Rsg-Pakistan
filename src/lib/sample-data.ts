@@ -41,7 +41,7 @@ export const SAMPLE_EVENTS: EventDTO[] = [
     description:
       "An interactive introductory session exploring how computational algorithms help biologists align DNA sequences, identify variants, and interpret genomic datasets. Designed for undergraduate and graduate students taking their first steps in bioinformatics.",
     coverImage: {
-      url: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1200&q=80",
+      url: "/images/event-genomics.jpg",
       publicId: "",
     },
     category: "Webinar",
@@ -61,7 +61,7 @@ export const SAMPLE_EVENTS: EventDTO[] = [
     description:
       "A practical guided workshop covering FASTA/FASTQ file parsing, sequence translation, and automated biological data analysis using Python and Biopython.",
     coverImage: {
-      url: "https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=1200&q=80",
+      url: "/images/event-python-workshop.jpg",
       publicId: "",
     },
     category: "Workshop",
@@ -76,12 +76,12 @@ export const SAMPLE_EVENTS: EventDTO[] = [
   },
   {
     _id: "sample-evt-3",
-    title: "Behind the Breakthroughs — Episode 1: What It Took to Read the Blueprint of Life",
+    title: "Behind the Breakthroughs, Episode 1: What It Took to Read the Blueprint of Life",
     slug: "behind-the-breakthroughs-episode-1",
     description:
-      "A deep, honest conversation about the journey behind scientific discovery and reading the blueprint of life—hosted by ISCB RSG Pakistan for students and emerging researchers.",
+      "A deep, honest conversation about the journey behind scientific discovery and reading the blueprint of life, hosted by ISCB RSG Pakistan for students and emerging researchers.",
     coverImage: {
-      url: "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=1200&q=80",
+      url: "/hero-lab.jpg",
       publicId: "",
     },
     category: "Webinar",
@@ -104,7 +104,7 @@ export const SAMPLE_BLOGS: BlogDTO[] = [
     excerpt:
       "How students from biology, computer science, and related disciplines can build a strong foundation in computational biology.",
     content: `<h2>Bridging Biology and Computation</h2>
-<p>Bioinformatics sits at the intersection of molecular biology, computer science, statistics, and data analysis. For students across Pakistan, entering this interdisciplinary field can feel overwhelming at first—but starting with clear fundamentals makes the journey rewarding.</p>
+<p>Bioinformatics sits at the intersection of molecular biology, computer science, statistics, and data analysis. For students across Pakistan, entering this interdisciplinary field can feel overwhelming at first, but starting with clear fundamentals makes the journey rewarding.</p>
 <h3>1. Strengthen Core Biological Concepts</h3>
 <p>Understanding central dogma, gene expression, sequence structure, and experimental assays (such as RNA-seq or whole-genome sequencing) gives essential context to every computational pipeline you run.</p>
 <h3>2. Learn a Scripting Language</h3>
@@ -112,7 +112,7 @@ export const SAMPLE_BLOGS: BlogDTO[] = [
 <h3>3. Engage with a Scientific Community</h3>
 <p>Learning alongside peers through webinars, journal discussions, and collaborative workshops accelerates growth and helps you discover research directions that genuinely excite you.</p>`,
     featuredImage: {
-      url: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1200&q=80",
+      url: "/images/blog-roadmap.jpg",
       publicId: "",
     },
     category: "Bioinformatics",
@@ -135,7 +135,7 @@ export const SAMPLE_BLOGS: BlogDTO[] = [
 <h3>FASTQ: Adding Quality Scores</h3>
 <p>FASTQ extends the sequence record to four lines per read: an identifier starting with <code>@</code>, the raw sequence, a separator <code>+</code>, and an ASCII-encoded Phred quality string indicating base-call confidence.</p>`,
     featuredImage: {
-      url: "https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=1200&q=80",
+      url: "/images/event-genomics.jpg",
       publicId: "",
     },
     category: "Tutorials",
@@ -156,7 +156,7 @@ export const SAMPLE_BLOGS: BlogDTO[] = [
 <h3>Building Confidence Through Collaboration</h3>
 <p>Whether attending an online seminar or participating in a coding workshop, student-led groups lower the barrier to entry for interdisciplinary fields like computational biology and genomics.</p>`,
     featuredImage: {
-      url: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80",
+      url: "/about-collaboration.jpg",
       publicId: "",
     },
     category: "Community Stories",
@@ -171,26 +171,23 @@ export const SAMPLE_BLOGS: BlogDTO[] = [
 export const SAMPLE_GALLERY: GalleryImageDTO[] = [
   {
     _id: "sample-gal-1",
-    imageUrl:
-      "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1000&q=80",
+    imageUrl: "/images/event-python-workshop.jpg",
     cloudinaryPublicId: "sample-1",
-    title: "Genomics Data Exploration Session",
+    title: "Python & Biopython Student Workshop",
     album: "Workshops",
     createdAt: "2026-11-10T10:00:00.000Z",
   },
   {
     _id: "sample-gal-2",
-    imageUrl:
-      "https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=1000&q=80",
+    imageUrl: "/images/event-genomics.jpg",
     cloudinaryPublicId: "sample-2",
-    title: "Molecular Visualization & Lab Research",
+    title: "Computational Genomics Seminar Room",
     album: "Seminars",
     createdAt: "2026-11-08T10:00:00.000Z",
   },
   {
     _id: "sample-gal-3",
-    imageUrl:
-      "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80",
+    imageUrl: "/about-collaboration.jpg",
     cloudinaryPublicId: "sample-3",
     title: "Student Collaborative Study Circle",
     album: "Community Activities",
@@ -198,17 +195,15 @@ export const SAMPLE_GALLERY: GalleryImageDTO[] = [
   },
   {
     _id: "sample-gal-4",
-    imageUrl:
-      "https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=1000&q=80",
+    imageUrl: "/images/blog-roadmap.jpg",
     cloudinaryPublicId: "sample-4",
-    title: "Computational Biology Webinar Series",
+    title: "Phylogenetics & Sequence Analysis Desk",
     album: "Webinars",
     createdAt: "2026-11-01T10:00:00.000Z",
   },
   {
     _id: "sample-gal-5",
-    imageUrl:
-      "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=80",
+    imageUrl: "/about-workshop.jpg",
     cloudinaryPublicId: "sample-5",
     title: "Interactive Bioinformatics Symposium",
     album: "Conferences",
@@ -216,10 +211,9 @@ export const SAMPLE_GALLERY: GalleryImageDTO[] = [
   },
   {
     _id: "sample-gal-6",
-    imageUrl:
-      "https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=1000&q=80",
+    imageUrl: "/hero-lab.jpg",
     cloudinaryPublicId: "sample-6",
-    title: "Sequence Analysis Hands-on Lab",
+    title: "Molecular Visualization & Lab Research",
     album: "Workshops",
     createdAt: "2026-10-15T10:00:00.000Z",
   },

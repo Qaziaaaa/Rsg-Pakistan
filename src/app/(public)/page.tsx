@@ -30,113 +30,129 @@ async function HomeDynamicSections() {
       getPublishedAnnouncements(),
       getUpcomingEvents(3),
       getPublishedBlogs({ limit: 3 }),
-      getGalleryImages({ limit: 6 }),
+      getGalleryImages({ limit: 4 }),
       getSiteSettings(),
     ]);
 
   const latestBlogs = blogsRes.blogs;
   const activityImages = galleryRes.images;
+  const isExternalJoin = Boolean(
+    settings.joinCommunityUrl && settings.joinCommunityUrl.startsWith("http")
+  );
 
   return (
     <>
-      {/* ANNOUNCEMENT BANNER */}
+      {/* PRIORITY 0: SLIM ANNOUNCEMENT STRIP */}
       {announcements.length > 0 && (
         <section
           aria-label="Community announcements"
-          className="border-b border-[#087A35]/15 bg-[#EAF4EC]/85"
+          className="border-b border-[#087A35]/12 bg-[#EAF4EC]/80"
         >
-          <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-2.5 sm:items-center">
-                <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#087A35] text-white sm:mt-0">
-                  <Megaphone className="h-3.5 w-3.5" aria-hidden="true" />
+          <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+            <div className="flex items-start gap-2.5 sm:items-center">
+              <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#087A35] text-white sm:mt-0">
+                <Megaphone className="h-3 w-3" aria-hidden="true" />
+              </span>
+              <p className="text-xs leading-snug text-[#064421] sm:text-sm">
+                <strong className="font-semibold">{announcements[0].title}:</strong>{" "}
+                <span className="text-[#111111]/80">
+                  {announcements[0].content}
                 </span>
-                <p className="text-sm text-[#064421]">
-                  <span className="font-bold">{announcements[0].title}:</span>{" "}
-                  <span className="text-[#111111]/85">
-                    {announcements[0].content}
-                  </span>
-                </p>
-              </div>
-              <Link
-                href="/events"
-                className="shrink-0 text-xs font-bold tracking-wide text-[#087A35] uppercase hover:underline"
-              >
-                View Updates →
-              </Link>
+              </p>
             </div>
+            <Link
+              href="/events"
+              className="shrink-0 text-xs font-semibold text-[#087A35] hover:underline"
+            >
+              View updates →
+            </Link>
           </div>
         </section>
       )}
 
-      {/* SECTION 1: HERO */}
-      <section className="bg-molecular-pattern relative overflow-hidden border-b border-[#087A35]/10">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-22 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-24">
-          <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#087A35]/20 bg-white px-4 py-1.5 text-xs font-bold tracking-widest text-[#087A35] uppercase shadow-xs">
+      {/* PRIORITY 1: HERO */}
+      <section
+        className={`bg-molecular-pattern relative flex items-center overflow-hidden border-b border-[#087A35]/10 ${
+          announcements.length > 0
+            ? "min-h-[calc(100svh-7.25rem)]"
+            : "min-h-[calc(100svh-4.375rem)]"
+        }`}
+      >
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-14">
+          <div className="lg:col-span-7">
+            <p className="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.16em] text-[#087A35] uppercase">
+              <span className="h-0.5 w-6 bg-[#087A35]" aria-hidden="true" />
               {settings.organizationTagline || "ISCB-SC RSG PAKISTAN"}
-            </span>
-
-            <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-[#111111] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
-              Where Biology Meets Data, Discovery Meets{" "}
-              <span className="text-[#087A35]">Community.</span>
-            </h1>
-
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#6B7280] sm:text-lg">
-              Bringing together curious minds, emerging researchers, and future
-              innovators to explore the world of bioinformatics. We create
-              opportunities to learn, connect, and grow through scientific
-              events, educational sessions, and collaborative experiences across
-              Pakistan.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link href="/about" className="btn-clay-primary px-6 py-3.5 text-sm sm:text-base">
-                Explore Our Community
+            <h1 className="hero-display mt-4 font-extrabold text-[#111111]">
+              Decoding Life.
+              <span className="mt-1 block text-[#087A35]">
+                Building Pakistan&apos;s Bioinformatics Future.
+              </span>
+            </h1>
+
+            <p className="prose-pretty mt-4 max-w-[52ch] text-sm leading-relaxed text-[#4B5563] sm:text-base">
+              The official ISCB Student Council regional group in Pakistan.
+              Hands-on workshops, open seminars, and university chapters for
+              students advancing computational biology.
+            </p>
+
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Link
+                href="/events"
+                className="btn-clay-primary w-full px-6 py-3.5 text-sm sm:w-auto"
+              >
+                Explore Upcoming Events
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link href="/events" className="btn-clay-secondary px-6 py-3.5 text-sm sm:text-base">
-                Discover Upcoming Events
+              <Link
+                href="/about"
+                className="btn-clay-secondary w-full px-6 py-3.5 text-sm sm:w-auto"
+              >
+                About Our Community
               </Link>
             </div>
 
-            <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-[#087A35]/15 pt-7 sm:max-w-md">
+            <dl className="tabular-nums-std mt-8 grid grid-cols-3 gap-6 border-t border-[#087A35]/12 pt-6 sm:max-w-md">
               <div>
-                <dt className="text-xs font-semibold tracking-wider text-[#6B7280] uppercase">
-                  Members
-                </dt>
-                <dd className="mt-1 text-2xl font-extrabold text-[#111111] sm:text-3xl">
+                <dd className="text-xl font-extrabold tracking-tight text-[#111111] sm:text-2xl">
                   500<span className="text-[#087A35]">+</span>
                 </dd>
+                <dt className="mt-0.5 text-xs font-medium text-[#6B7280]">
+                  Students
+                </dt>
               </div>
               <div>
-                <dt className="text-xs font-semibold tracking-wider text-[#6B7280] uppercase">
-                  Events
-                </dt>
-                <dd className="mt-1 text-2xl font-extrabold text-[#111111] sm:text-3xl">
+                <dd className="text-xl font-extrabold tracking-tight text-[#111111] sm:text-2xl">
                   25<span className="text-[#087A35]">+</span>
                 </dd>
+                <dt className="mt-0.5 text-xs font-medium text-[#6B7280]">
+                  Sessions
+                </dt>
               </div>
               <div>
-                <dt className="text-xs font-semibold tracking-wider text-[#6B7280] uppercase">
-                  Universities
-                </dt>
-                <dd className="mt-1 text-2xl font-extrabold text-[#111111] sm:text-3xl">
+                <dd className="text-xl font-extrabold tracking-tight text-[#111111] sm:text-2xl">
                   15<span className="text-[#087A35]">+</span>
                 </dd>
+                <dt className="mt-0.5 text-xs font-medium text-[#6B7280]">
+                  Campuses
+                </dt>
               </div>
             </dl>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="relative mx-auto max-w-xl overflow-hidden rounded-3xl border border-[#087A35]/18 bg-white p-2.5 shadow-lg">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#EAF4EC]">
+          <div className="lg:col-span-5">
+            <div className="relative mx-auto max-w-md overflow-hidden rounded-2xl border border-[#087A35]/15 bg-white p-2 shadow-md lg:max-w-none">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#EAF4EC]">
                 <Image
                   src="/hero-lab.jpg"
                   alt="Bioinformatics researcher analyzing genomic sequences and molecular structures in a laboratory"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 576px"
+                  fetchPriority="high"
+                  quality={75}
+                  sizes="(max-width: 1024px) 100vw, 480px"
                   className="object-cover"
                 />
               </div>
@@ -145,52 +161,99 @@ async function HomeDynamicSections() {
         </div>
       </section>
 
-      {/* SECTION 2: INTRODUCTION */}
-      <section className="bg-white py-20 sm:py-24">
+      {/* PRIORITY 2: UPCOMING EVENTS */}
+      <section className="bg-white py-18 sm:py-22">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <MotionReveal className="mx-auto max-w-3xl text-center">
-            <h2 className="text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
-              Connecting Minds Through Bioinformatics
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#6B7280] sm:text-lg">
-              Bioinformatics is transforming how we understand biology, health,
-              and scientific research. Our community aims to make this evolving
-              field more accessible by bringing students and enthusiasts
-              together through learning opportunities, shared experiences, and
-              scientific engagement.
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-xl">
+              <p className="text-xs font-semibold tracking-wider text-[#087A35] uppercase">
+                Live &amp; Upcoming
+              </p>
+              <h2 className="heading-balance mt-2 text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
+                What&apos;s Happening Next
+              </h2>
+              <p className="prose-pretty mt-2.5 text-base text-[#6B7280]">
+                Join interactive webinars, hands-on workshops, and seminars
+                designed for students at every level.
+              </p>
+            </div>
+            <Link
+              href="/events"
+              className="btn-clay-secondary self-start px-5 py-2.5 text-sm sm:self-auto"
+            >
+              All Events
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          {upcomingEvents.length === 0 ? (
+            <div className="mt-10 rounded-2xl border border-[#087A35]/12 bg-[#F7F9F7] px-6 py-14 text-center">
+              <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#EAF4EC] text-[#087A35]">
+                <Calendar className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <p className="mt-4 text-base font-semibold text-[#111111] sm:text-lg">
+                Something exciting is in the works. Check back soon for our
+                upcoming community events.
+              </p>
+              <Link
+                href="/events"
+                className="btn-clay-primary mt-6 px-5 py-2.5 text-sm"
+              >
+                Explore Past Events
+              </Link>
+            </div>
+          ) : (
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {upcomingEvents.map((event) => (
+                <EventCard key={event._id} event={event} />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* PRIORITY 3: CORE VALUE PILLARS */}
+      <section className="section-defer border-y border-[#087A35]/10 bg-[#F7F9F7] py-18 sm:py-22">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <MotionReveal className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-wider text-[#087A35] uppercase">
+              Why Join Us
             </p>
+            <h2 className="heading-balance mt-2 text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
+              Built for Curious Minds in Bioinformatics
+            </h2>
           </MotionReveal>
 
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
             {[
               {
                 icon: BookOpen,
-                title: "Learn Together",
+                title: "Learn Practical Skills",
                 description:
-                  "Build practical skills in Python, R, genomics, and real bioinformatics tools through guided workshops and educational sessions.",
+                  "Master Python, R, sequence analysis, and genomics workflows through guided student workshops.",
               },
               {
                 icon: Users,
-                title: "Connect & Collaborate",
+                title: "Connect Nationwide",
                 description:
-                  "Network with students, researchers, and mentors across Pakistan and connect with the global ISCB Student Council community.",
+                  "Meet peers, mentors, and researchers across Pakistani universities and the global ISCB network.",
               },
               {
                 icon: Sprout,
-                title: "Grow Through Experiences",
+                title: "Grow Through Research",
                 description:
-                  "Gain exposure to biological data projects, scientific discussions, seminars, and hackathons that sharpen problem-solving.",
+                  "Engage in seminars, journal discussions, and collaborative projects that build real confidence.",
               },
             ].map((item, idx) => (
-              <MotionReveal key={item.title} delay={idx * 0.08}>
-                <div className="clay-card flex h-full flex-col rounded-2xl border border-[#087A35]/12 bg-[#F7F9F7] p-8 hover:bg-[#EAF4EC]/50">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#087A35]/20 bg-white text-[#087A35] shadow-xs">
-                    <item.icon className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+              <MotionReveal key={item.title} delay={idx * 0.06}>
+                <div className="flex h-full flex-col rounded-2xl border border-[#087A35]/10 bg-white p-7 shadow-2xs transition-colors hover:border-[#087A35]/25">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF4EC] text-[#087A35]">
+                    <item.icon className="h-5 w-5" strokeWidth={1.85} aria-hidden="true" />
                   </div>
-                  <h3 className="mt-6 text-xl font-bold text-[#111111]">
+                  <h3 className="mt-5 text-lg font-bold text-[#111111]">
                     {item.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#6B7280] sm:text-base">
+                  <p className="prose-pretty mt-2 text-sm leading-relaxed text-[#6B7280] sm:text-base">
                     {item.description}
                   </p>
                 </div>
@@ -200,206 +263,63 @@ async function HomeDynamicSections() {
         </div>
       </section>
 
-      {/* SECTION 3: UPCOMING EVENTS */}
-      <section className="bg-molecular-pattern border-y border-[#087A35]/10 py-20 sm:py-24">
+      {/* PRIORITY 4: UNIVERSITY CHAPTERS */}
+      <section className="section-defer bg-white py-18 sm:py-22">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <h2 className="text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
-                What&apos;s Happening Next?
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-[#6B7280] sm:text-lg">
-                Stay connected with the latest webinars, workshops, seminars,
-                and opportunities organized by our community.
-              </p>
-            </div>
-            <Link href="/events" className="btn-clay-secondary shrink-0 px-5 py-3 text-sm">
-              Explore All Events
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          {upcomingEvents.length === 0 ? (
-            <div className="mt-12 rounded-2xl border border-[#087A35]/15 bg-white px-6 py-16 text-center shadow-xs">
-              <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#EAF4EC] text-[#087A35]">
-                <Calendar className="h-6 w-6" aria-hidden="true" />
-              </div>
-              <p className="mt-4 text-lg font-semibold text-[#111111]">
-                Something exciting is in the works. Check back soon for our
-                upcoming community events.
-              </p>
-              <Link href="/events" className="btn-clay-primary mt-6 px-5 py-2.5 text-sm">
-                View Past Events
-              </Link>
-            </div>
-          ) : (
-            <div className="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-              {upcomingEvents.map((event) => (
-                <EventCard key={event._id} event={event} />
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* SECTION 4: OUR ACTIVITIES */}
-      <section className="bg-white py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <h2 className="text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
-                Learning Beyond the Classroom
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#6B7280] sm:text-lg">
-                Every session, discussion, and gathering creates an opportunity
-                to exchange ideas and explore new possibilities. Take a look at
-                how our community brings bioinformatics learning to life.
-              </p>
-
-              <ul className="mt-6 grid grid-cols-2 gap-2.5 text-sm font-medium text-[#064421]">
-                {[
-                  "Webinars",
-                  "Workshops",
-                  "Seminars",
-                  "Conferences",
-                  "Student Gatherings",
-                  "Scientific Discussions",
-                ].map((activity) => (
-                  <li
-                    key={activity}
-                    className="flex items-center gap-2 rounded-lg bg-[#EAF4EC]/70 px-3 py-2"
-                  >
-                    <span className="h-2 w-2 rounded-full bg-[#087A35]" />
-                    {activity}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-8">
-                <Link href="/gallery" className="btn-clay-primary px-6 py-3.5 text-sm sm:text-base">
-                  Explore Our Gallery
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Asymmetric Image-Focused Grid */}
-            <div className="grid grid-cols-2 gap-4 lg:col-span-7">
-              {activityImages.slice(0, 4).map((img, i) => (
-                <Link
-                  key={img._id}
-                  href="/gallery"
-                  className={`group relative overflow-hidden rounded-2xl border border-[#087A35]/12 bg-[#EAF4EC] ${
-                    i === 0
-                      ? "col-span-2 aspect-[16/9]"
-                      : i === 1
-                        ? "aspect-[4/3]"
-                        : "aspect-[4/3]"
-                  }`}
-                >
-                  <Image
-                    src={img.imageUrl}
-                    alt={img.title}
-                    fill
-                    loading="lazy"
-                    sizes="(max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#111111]/75 to-transparent p-4">
-                    <p className="text-sm font-semibold text-white">{img.title}</p>
-                    <p className="text-xs text-[#EAF4EC]">{img.album}</p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 5: LATEST BLOGS */}
-      <section className="bg-[#F7F9F7] border-t border-[#087A35]/10 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <h2 className="text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
-                Insights, Ideas &amp; Community Stories
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-[#6B7280] sm:text-lg">
-                Explore perspectives, educational resources, scientific
-                discussions, and updates from the world of bioinformatics and
-                our community.
-              </p>
-            </div>
-            <Link href="/blogs" className="btn-clay-secondary shrink-0 px-5 py-3 text-sm">
-              Explore All Articles
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-12 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-            {latestBlogs.map((blog) => (
-              <BlogCard key={blog._id} blog={blog} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 6: UNIVERSITY CHAPTERS OVERVIEW */}
-      <section className="bg-white border-t border-[#087A35]/10 py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold tracking-widest text-[#087A35] uppercase">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-xl">
+              <p className="text-xs font-semibold tracking-wider text-[#087A35] uppercase">
                 Campus Network
               </p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
+              <h2 className="heading-balance mt-2 text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
                 University Chapters Across Pakistan
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-[#6B7280] sm:text-lg">
-                Student-led chapters bringing bioinformatics workshops, study
-                circles, and scientific collaboration to campuses nationwide.
+              <p className="prose-pretty mt-2.5 text-base text-[#6B7280]">
+                Student-led chapters bringing study circles and computational
+                biology workshops to campuses nationwide.
               </p>
             </div>
             <Link
               href="/about#chapters"
-              className="btn-clay-secondary shrink-0 px-5 py-3 text-sm"
+              className="btn-clay-secondary self-start px-5 py-2.5 text-sm sm:self-auto"
             >
-              Explore All Chapters
+              View All Chapters
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
             {UNIVERSITY_CHAPTERS.slice(0, 3).map((chapter, idx) => (
-              <MotionReveal key={chapter.university} delay={idx * 0.06}>
-                <div className="clay-card flex h-full flex-col overflow-hidden rounded-2xl border border-[#087A35]/15 bg-[#F7F9F7] hover:bg-[#EAF4EC]/40">
+              <MotionReveal key={chapter.university} delay={idx * 0.05}>
+                <div className="clay-card flex h-full flex-col overflow-hidden rounded-2xl border border-[#087A35]/12 bg-[#F7F9F7]">
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EAF4EC]">
                     <ChapterImage
                       src={chapter.image}
                       alt={`${chapter.fullName} campus`}
                       label={chapter.university}
                     />
-                    <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full border border-[#087A35]/20 bg-white/95 px-3 py-1 text-xs font-semibold text-[#064421] shadow-xs backdrop-blur-xs">
+                    <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-[#064421] shadow-xs">
                       <MapPin className="h-3 w-3 text-[#087A35]" aria-hidden="true" />
                       {chapter.city}
                     </span>
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between p-6">
+                  <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <div className="flex items-center gap-2.5">
-                        <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#087A35]/20 bg-white text-[#087A35]">
-                          <GraduationCap className="h-4 w-4" aria-hidden="true" />
-                        </div>
-                        <h3 className="text-lg font-bold text-[#111111]">
+                      <div className="flex items-center gap-2">
+                        <GraduationCap
+                          className="h-4 w-4 shrink-0 text-[#087A35]"
+                          aria-hidden="true"
+                        />
+                        <h3 className="text-base font-bold text-[#111111]">
                           {chapter.university}
                         </h3>
                       </div>
-                      <p className="mt-1.5 text-xs font-medium text-[#6B7280]">
+                      <p className="mt-1 text-xs text-[#6B7280]">
                         {chapter.fullName}
                       </p>
                     </div>
-                    <p className="mt-4 border-t border-[#087A35]/10 pt-3 text-sm font-medium text-[#087A35]">
+                    <p className="mt-3.5 border-t border-[#087A35]/10 pt-3 text-xs font-semibold text-[#087A35]">
                       {chapter.focus}
                     </p>
                   </div>
@@ -410,31 +330,137 @@ async function HomeDynamicSections() {
         </div>
       </section>
 
-      {/* SECTION 7: COMMUNITY CALL TO ACTION */}
-      <section className="bg-molecular-dark py-20 text-white sm:py-24">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-            Be Part of the Scientific Conversation.
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#EAF4EC]/90 sm:text-lg">
-            Whether you&apos;re exploring bioinformatics for the first time or
-            already building your knowledge in the field, there&apos;s always
-            something new to discover through our sessions, workshops, and
-            university network.
-          </p>
-          <div className="mt-9 flex flex-wrap justify-center gap-4">
+      {/* PRIORITY 5: COMMUNITY IN ACTION */}
+      <section className="section-defer border-y border-[#087A35]/10 bg-[#F7F9F7] py-18 sm:py-22">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-semibold tracking-wider text-[#087A35] uppercase">
+                Community Moments
+              </p>
+              <h2 className="heading-balance mt-2 text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
+                Learning Beyond the Classroom
+              </h2>
+              <p className="prose-pretty mt-3.5 text-base leading-relaxed text-[#6B7280]">
+                From hands-on coding sessions to national webinars and student
+                symposia, explore how our community brings computational biology
+                to life.
+              </p>
+
+              <div className="mt-7">
+                <Link
+                  href="/gallery"
+                  className="btn-clay-primary px-6 py-3 text-sm sm:text-base"
+                >
+                  Explore Gallery
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3.5 sm:gap-4 lg:col-span-7">
+              {activityImages.slice(0, 3).map((img, i) => (
+                <Link
+                  key={img._id}
+                  href="/gallery"
+                  className={`group relative overflow-hidden rounded-2xl border border-[#087A35]/12 bg-[#EAF4EC] ${
+                    i === 0 ? "col-span-2 aspect-[16/9]" : "aspect-[4/3]"
+                  }`}
+                >
+                  <Image
+                    src={img.imageUrl}
+                    alt={img.title}
+                    fill
+                    loading="lazy"
+                    quality={75}
+                    sizes={
+                      i === 0
+                        ? "(max-width: 1024px) 100vw, 660px"
+                        : "(max-width: 1024px) 50vw, 320px"
+                    }
+                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#111111]/75 via-[#111111]/25 to-transparent p-4">
+                    <p className="text-sm font-semibold text-white">
+                      {img.title}
+                    </p>
+                    <p className="text-xs text-[#EAF4EC]/90">{img.album}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PRIORITY 6: LATEST STORIES & GUIDES (BLOGS) */}
+      <section className="section-defer bg-white py-18 sm:py-22">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-xl">
+              <p className="text-xs font-semibold tracking-wider text-[#087A35] uppercase">
+                Editorial &amp; Guides
+              </p>
+              <h2 className="heading-balance mt-2 text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
+                Insights, Ideas &amp; Stories
+              </h2>
+              <p className="prose-pretty mt-2.5 text-base text-[#6B7280]">
+                Student roadmaps, bioinformatics tutorials, and reflections from
+                our community.
+              </p>
+            </div>
             <Link
-              href="/events"
-              className="btn-clay-secondary px-8 py-4 text-base"
+              href="/blogs"
+              className="btn-clay-secondary self-start px-5 py-2.5 text-sm sm:self-auto"
             >
-              Explore Upcoming Events
+              All Articles
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {latestBlogs.map((blog) => (
+              <BlogCard key={blog._id} blog={blog} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PRIORITY 7: FOCUSED FINAL CALL TO ACTION */}
+      <section className="section-defer bg-molecular-dark py-18 text-white sm:py-22">
+        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+          <h2 className="heading-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
+            Be Part of the Scientific Conversation.
+          </h2>
+          <p className="prose-pretty mx-auto mt-4 max-w-[54ch] text-base leading-relaxed text-[#EAF4EC]/90 sm:text-lg">
+            Whether you&apos;re just starting out in bioinformatics or already
+            building research skills, you have a place in our community.
+          </p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
+            {isExternalJoin ? (
+              <a
+                href={settings.joinCommunityUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-clay-secondary w-full px-7 py-3.5 text-sm sm:w-auto sm:text-base"
+              >
+                Join Our Community
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            ) : (
+              <Link
+                href={settings.joinCommunityUrl || "/contact"}
+                className="btn-clay-secondary w-full px-7 py-3.5 text-sm sm:w-auto sm:text-base"
+              >
+                Join Our Community
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            )}
             <Link
               href="/contact"
-              className="btn-clay-primary px-8 py-4 text-base"
+              className="inline-flex w-full items-center justify-center rounded-xl border border-white/25 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10 sm:w-auto sm:text-base"
             >
-              Contact Us
+              Get in Touch
             </Link>
           </div>
         </div>

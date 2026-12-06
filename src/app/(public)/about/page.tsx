@@ -8,7 +8,7 @@ import { UNIVERSITY_CHAPTERS } from "@/lib/chapters";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "About ISCB-SC RSG Pakistan — our affiliation with the ISCB Student Council, mission, vision, activities, and leadership team.",
+    "About ISCB-SC RSG Pakistan: our affiliation with the ISCB Student Council, mission, vision, activities, and leadership team.",
 };
 
 const CORE_PILLARS = [
@@ -187,17 +187,18 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* What We Actually Do — Alternating Photo-Driven Editorial Stories */}
+      {/* What We Actually Do */}
       <section className="bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-7xl space-y-20 px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#087A35]/15 bg-[#EAF4EC] shadow-md">
                 <Image
-                  src="/about-workshop.jpg"
+                  src="/images/event-python-workshop.jpg"
                   alt="Students participating in a hands-on bioinformatics workshop and seminar"
                   fill
                   loading="lazy"
+                  quality={75}
                   sizes="(max-width: 1024px) 100vw, 580px"
                   className="object-cover"
                 />
@@ -213,7 +214,7 @@ export default function AboutPage() {
               <p className="mt-4 text-base leading-relaxed text-[#6B7280] sm:text-lg">
                 From introductory webinars to hands-on Python and R workshops,
                 we bridge the gap between classroom biology and real-world
-                computational workflows—giving students a supportive space to
+                computational workflows, giving students a supportive space to
                 practice tools, analyze biological data, and learn from peers.
               </p>
             </div>
@@ -251,7 +252,7 @@ export default function AboutPage() {
       {/* University Chapters & Academic Presence */}
       <section
         id="chapters"
-        className="border-t border-[#087A35]/10 bg-[#F7F9F7] py-20 sm:py-24"
+        className="section-defer border-t border-[#087A35]/10 bg-[#F7F9F7] py-20 sm:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
@@ -313,7 +314,7 @@ export default function AboutPage() {
       {/* Leadership & 2026 Cabinet */}
       <section
         id="team"
-        className="bg-molecular-pattern border-t border-[#087A35]/10 py-20 sm:py-24"
+        className="section-defer bg-molecular-pattern border-t border-[#087A35]/10 py-20 sm:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">

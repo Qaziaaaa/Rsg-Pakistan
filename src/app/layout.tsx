@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Source_Serif_4, JetBrains_Mono } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
@@ -23,6 +23,13 @@ const jetbrainsMono = JetBrains_Mono({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#087A35",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -36,9 +43,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "ISCB-SC RSG Pakistan",
-    title: "ISCB-SC RSG Pakistan | Where Biology Meets Data",
+    title: "ISCB-SC RSG Pakistan | Decoding Life. Building Pakistan's Bioinformatics Future.",
     description:
-      "Bringing together curious minds, emerging researchers, and future innovators to explore bioinformatics across Pakistan.",
+      "The official ISCB Student Council regional group in Pakistan for workshops, open seminars, and campus chapters in computational biology.",
   },
   robots: {
     index: true,

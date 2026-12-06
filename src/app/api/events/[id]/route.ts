@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/db";
 import { Event } from "@/models/Event";
 import { getAdminSession } from "@/lib/auth";
+import { deleteImageFromCloudinary } from "@/lib/cloudinary";
 import { eventSchema, slugify } from "@/lib/validation";
 
 export async function GET(
@@ -58,12 +60,23 @@ export async function PATCH(
     }
 
     await connectDB();
+    const existing = await Event.findById(id).lean();
+    if (!existing) {
+      return NextResponse.json({ error: "Event not found." }, { status: 404 });
+    }
+
     const updatePayload: Record<string, unknown> = { ...parsed.data };
     if (parsed.data.date) {
       updatePayload.date = new Date(parsed.data.date);
     }
     if (parsed.data.slug) {
-      updatePayload.slug = slugify(parsed.data.slug);
+      const baseSlug = slugify(parsed.data.slug);
+      let candidate = baseSlug;
+      let suffix = 1;
+      while (await Event.exists({ slug: candidate, _id: { $ne: id } })) {
+        candidate = `${baseSlug}-${suffix++}`;
+      }
+      updatePayload.slug = candidate;
     }
 
     const updated = await Event.findByIdAndUpdate(id, updatePayload, {
@@ -72,6 +85,12 @@ export async function PATCH(
 
     if (!updated) {
       return NextResponse.json({ error: "Event not found." }, { status: 404 });
+    }
+
+    revalidateTag("events", { expire: 0 });
+    revalidateTag(`event:${existing.slug}`, { expire: 0 });
+    if (updated.slug !== existing.slug) {
+      revalidateTag(`event:${updated.slug}`, { expire: 0 });
     }
 
     return NextResponse.json({ event: updated }, { status: 200 });
@@ -101,6 +120,11 @@ export async function DELETE(
     if (!deleted) {
       return NextResponse.json({ error: "Event not found." }, { status: 404 });
     }
+    if (deleted.coverImage?.publicId) {
+      await deleteImageFromCloudinary(deleted.coverImage.publicId).catch(() => {});
+    }
+    revalidateTag("events", { expire: 0 });
+    revalidateTag(`event:${deleted.slug}`, { expire: 0 });
     return NextResponse.json({ ok: true }, { status: 200 });
   } catch (error) {
     console.error("DELETE /api/events/[id] error:", error);

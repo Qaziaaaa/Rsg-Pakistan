@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/db";
 import { GalleryImage } from "@/models/GalleryImage";
@@ -48,6 +49,7 @@ export async function PATCH(
     if (!updated) {
       return NextResponse.json({ error: "Image not found." }, { status: 404 });
     }
+    revalidateTag("gallery", { expire: 0 });
     return NextResponse.json({ image: updated }, { status: 200 });
   } catch (error) {
     console.error("PATCH /api/gallery/[id] error:", error);
@@ -81,6 +83,7 @@ export async function DELETE(
     if (deleted.cloudinaryPublicId && !deleted.cloudinaryPublicId.startsWith("sample-")) {
       await deleteImageFromCloudinary(deleted.cloudinaryPublicId).catch(() => {});
     }
+    revalidateTag("gallery", { expire: 0 });
     return NextResponse.json({ ok: true }, { status: 200 });
   } catch (error) {
     console.error("DELETE /api/gallery/[id] error:", error);

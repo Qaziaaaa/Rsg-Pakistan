@@ -4,15 +4,9 @@ import { Footer } from "@/components/Footer";
 import { getSiteSettings } from "@/lib/data";
 import { DEFAULT_SITE_SETTINGS } from "@/lib/sample-data";
 
-async function PublicShell({ children }: { children: React.ReactNode }) {
+async function DynamicFooter() {
   const settings = await getSiteSettings();
-  return (
-    <>
-      <Navbar />
-      <main className="flex-1">{children}</main>
-      <Footer settings={settings} />
-    </>
-  );
+  return <Footer settings={settings} />;
 }
 
 export default function PublicLayout({
@@ -21,16 +15,18 @@ export default function PublicLayout({
   children: React.ReactNode;
 }) {
   return (
-    <Suspense
-      fallback={
-        <>
+    <>
+      <Suspense
+        fallback={
           <header className="sticky top-0 z-40 h-[69px] border-b border-[#087A35]/12 bg-white/95" />
-          <main className="flex-1">{children}</main>
-          <Footer settings={DEFAULT_SITE_SETTINGS} />
-        </>
-      }
-    >
-      <PublicShell>{children}</PublicShell>
-    </Suspense>
+        }
+      >
+        <Navbar />
+      </Suspense>
+      <main className="flex-1">{children}</main>
+      <Suspense fallback={<Footer settings={DEFAULT_SITE_SETTINGS} />}>
+        <DynamicFooter />
+      </Suspense>
+    </>
   );
 }

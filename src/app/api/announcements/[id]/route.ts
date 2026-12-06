@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/db";
 import { Announcement } from "@/models/Announcement";
@@ -40,6 +40,7 @@ export async function PATCH(
         { status: 404 }
       );
     }
+    revalidateTag("announcements", { expire: 0 });
     revalidatePath("/");
     return NextResponse.json({ announcement: updated });
   } catch (error) {
@@ -74,6 +75,7 @@ export async function DELETE(
         { status: 404 }
       );
     }
+    revalidateTag("announcements", { expire: 0 });
     revalidatePath("/");
     return NextResponse.json({ ok: true });
   } catch (error) {

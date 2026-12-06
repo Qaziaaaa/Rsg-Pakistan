@@ -5,6 +5,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, User } from "lucide-react";
 import { getBlogBySlug } from "@/lib/data";
+import { sanitizeBlogHtml } from "@/lib/sanitize";
 
 export async function generateMetadata({
   params,
@@ -94,7 +95,7 @@ async function BlogDetailContent({
       {isHtml ? (
         <div
           className="mt-10 space-y-5 font-serif text-lg leading-relaxed text-[#111111]/90 [&_h2]:mt-8 [&_h2]:font-sans [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-[#111111] [&_h3]:mt-6 [&_h3]:font-sans [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-[#064421] [&_a]:text-[#087A35] [&_a]:underline [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_code]:rounded [&_code]:bg-[#EAF4EC] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-sm"
-          dangerouslySetInnerHTML={{ __html: blog.content }}
+          dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(blog.content) }}
         />
       ) : (
         <div className="mt-10 space-y-5 font-serif text-lg leading-relaxed text-[#111111]/90 whitespace-pre-line">

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { connectDB, isDatabaseConfigured } from "@/lib/db";
 import { Blog } from "@/models/Blog";
 import { getAdminSession } from "@/lib/auth";
@@ -41,6 +42,7 @@ export async function GET(request: Request) {
 
     const [blogs, total] = await Promise.all([
       Blog.find(query)
+        .select(includeDrafts ? "" : "-content")
         .sort({ publishedAt: -1, createdAt: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
@@ -48,12 +50,19 @@ export async function GET(request: Request) {
       Blog.countDocuments(query),
     ]);
 
-    return NextResponse.json({
-      blogs,
-      total,
-      page,
-      totalPages: Math.max(1, Math.ceil(total / limit)),
-    });
+    return NextResponse.json(
+      {
+        blogs,
+        total,
+        page,
+        totalPages: Math.max(1, Math.ceil(total / limit)),
+      },
+      {
+        headers: includeDrafts
+          ? { "Cache-Control": "private, no-store" }
+          : { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" },
+      }
+    );
   } catch (error) {
     console.error("GET /api/blogs error:", error);
     return NextResponse.json({ error: "Failed to load blogs." }, { status: 500 });
@@ -104,6 +113,7 @@ export async function POST(request: Request) {
       publishedAt,
     });
 
+    revalidateTag("blogs", { expire: 0 });
     return NextResponse.json({ blog: created }, { status: 201 });
   } catch (error) {
     console.error("POST /api/blogs error:", error);

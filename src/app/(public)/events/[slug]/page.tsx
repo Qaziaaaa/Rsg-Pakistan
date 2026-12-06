@@ -159,6 +159,8 @@ async function EventDetailContent({
                   alt={`${event.title} photo ${i + 1}`}
                   fill
                   loading="lazy"
+                  quality={75}
+                  sizes="(max-width: 640px) 100vw, 440px"
                   className="object-cover"
                 />
               </div>

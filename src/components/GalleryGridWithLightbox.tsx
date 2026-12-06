@@ -163,6 +163,8 @@ export function GalleryGridWithLightbox({
                     alt={img.title}
                     width={800}
                     height={600}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    quality={75}
                     loading="lazy"
                     className="h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />

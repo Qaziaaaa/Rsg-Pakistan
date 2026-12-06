@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { connectDB, isDatabaseConfigured } from "@/lib/db";
 import { SiteSettings } from "@/models/SiteSettings";
 import { getAdminSession } from "@/lib/auth";
@@ -14,9 +14,16 @@ export async function GET() {
   try {
     await connectDB();
     const settings = await SiteSettings.findOne({ key: "default" }).lean();
-    return NextResponse.json({
-      settings: settings || DEFAULT_SITE_SETTINGS,
-    });
+    return NextResponse.json(
+      {
+        settings: settings || DEFAULT_SITE_SETTINGS,
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+        },
+      }
+    );
   } catch (error) {
     console.error("GET /api/settings error:", error);
     return NextResponse.json(
@@ -56,6 +63,7 @@ export async function PUT(request: Request) {
       { new: true, upsert: true }
     ).lean();
 
+    revalidateTag("settings", { expire: 0 });
     revalidatePath("/", "layout");
     return NextResponse.json({ settings: updated });
   } catch (error) {

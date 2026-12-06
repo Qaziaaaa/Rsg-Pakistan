@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import { connectDB, isDatabaseConfigured } from "@/lib/db";
 import { Event } from "@/models/Event";
 import { getAdminSession } from "@/lib/auth";
@@ -41,6 +42,7 @@ export async function GET(request: Request) {
 
     const [events, total] = await Promise.all([
       Event.find(query)
+        .select("-galleryImages")
         .sort({ date: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
@@ -48,12 +50,19 @@ export async function GET(request: Request) {
       Event.countDocuments(query),
     ]);
 
-    return NextResponse.json({
-      events,
-      total,
-      page,
-      totalPages: Math.max(1, Math.ceil(total / limit)),
-    });
+    return NextResponse.json(
+      {
+        events,
+        total,
+        page,
+        totalPages: Math.max(1, Math.ceil(total / limit)),
+      },
+      {
+        headers: includeDrafts
+          ? { "Cache-Control": "private, no-store" }
+          : { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" },
+      }
+    );
   } catch (error) {
     console.error("GET /api/events error:", error);
     return NextResponse.json({ error: "Failed to load events." }, { status: 500 });
@@ -97,6 +106,7 @@ export async function POST(request: Request) {
       date: new Date(parsed.data.date),
     });
 
+    revalidateTag("events", { expire: 0 });
     return NextResponse.json({ event: created }, { status: 201 });
   } catch (error) {
     console.error("POST /api/events error:", error);

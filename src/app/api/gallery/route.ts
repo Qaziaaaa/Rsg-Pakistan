@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import mongoose from "mongoose";
 import { connectDB, isDatabaseConfigured } from "@/lib/db";
 import { GalleryImage } from "@/models/GalleryImage";
@@ -42,12 +43,19 @@ export async function GET(request: Request) {
       GalleryImage.countDocuments(query),
     ]);
 
-    return NextResponse.json({
-      images,
-      total,
-      page,
-      totalPages: Math.max(1, Math.ceil(total / limit)),
-    });
+    return NextResponse.json(
+      {
+        images,
+        total,
+        page,
+        totalPages: Math.max(1, Math.ceil(total / limit)),
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+        },
+      }
+    );
   } catch (error) {
     console.error("GET /api/gallery error:", error);
     return NextResponse.json(
@@ -94,6 +102,7 @@ export async function POST(request: Request) {
       eventId: eventObjectId,
     });
 
+    revalidateTag("gallery", { expire: 0 });
     return NextResponse.json({ image: created }, { status: 201 });
   } catch (error) {
     console.error("POST /api/gallery error:", error);

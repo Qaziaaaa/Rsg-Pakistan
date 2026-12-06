@@ -5,8 +5,13 @@ import { jwtVerify } from "jose";
 const SESSION_COOKIE_NAME = "icb_admin_session";
 
 function getSecretKey(): Uint8Array {
-  const secret =
-    process.env.AUTH_SECRET || "dev-only-fallback-secret-replace-in-env";
+  const secret = process.env.AUTH_SECRET;
+  if (!secret || secret.length < 16) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("AUTH_SECRET must be set to a strong secret in production.");
+    }
+    return new TextEncoder().encode("dev-only-fallback-secret-replace-in-env");
+  }
   return new TextEncoder().encode(secret);
 }
 

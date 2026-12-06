@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { connectDB, isDatabaseConfigured } from "@/lib/db";
 import { Announcement } from "@/models/Announcement";
 import { getAdminSession } from "@/lib/auth";
@@ -28,7 +28,14 @@ export async function GET(request: Request) {
       .sort({ createdAt: -1 })
       .limit(50)
       .lean();
-    return NextResponse.json({ announcements });
+    return NextResponse.json(
+      { announcements },
+      {
+        headers: includeAll
+          ? { "Cache-Control": "private, no-store" }
+          : { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" },
+      }
+    );
   } catch (error) {
     console.error("GET /api/announcements error:", error);
     return NextResponse.json(
@@ -63,6 +70,7 @@ export async function POST(request: Request) {
 
     await connectDB();
     const created = await Announcement.create(parsed.data);
+    revalidateTag("announcements", { expire: 0 });
     revalidatePath("/");
     return NextResponse.json({ announcement: created }, { status: 201 });
   } catch (error) {

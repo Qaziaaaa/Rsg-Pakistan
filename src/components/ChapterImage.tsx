@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { GraduationCap } from "lucide-react";
 
 export function ChapterImage({
@@ -28,14 +29,15 @@ export function ChapterImage({
   }
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
+    <Image
       src={src}
       alt={alt}
+      fill
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+      quality={75}
       loading="lazy"
-      referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+      className="object-cover transition-transform duration-300 hover:scale-[1.03]"
     />
   );
 }

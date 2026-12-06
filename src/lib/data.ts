@@ -1,5 +1,5 @@
 import "server-only";
-import { connection } from "next/server";
+import { cacheLife, cacheTag } from "next/cache";
 import { connectDB, isDatabaseConfigured } from "@/lib/db";
 import { Event } from "@/models/Event";
 import { Blog } from "@/models/Blog";
@@ -26,7 +26,10 @@ function serializeDoc<T>(doc: unknown): T {
 }
 
 export async function getSiteSettings(): Promise<SiteSettingsDTO> {
-  await connection();
+  "use cache";
+  cacheLife("hours");
+  cacheTag("settings");
+
   if (!isDatabaseConfigured()) {
     return DEFAULT_SITE_SETTINGS;
   }
@@ -41,13 +44,17 @@ export async function getSiteSettings(): Promise<SiteSettingsDTO> {
 }
 
 export async function getPublishedAnnouncements(): Promise<AnnouncementDTO[]> {
-  await connection();
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("announcements");
+
   if (!isDatabaseConfigured()) {
     return SAMPLE_ANNOUNCEMENTS;
   }
   try {
     await connectDB();
     const docs = await Announcement.find({ isPublished: true })
+      .select("title content isPublished createdAt")
       .sort({ createdAt: -1 })
       .limit(3)
       .lean();
@@ -62,15 +69,19 @@ export async function getPublishedEvents(options?: {
   limit?: number;
   category?: string;
 }): Promise<{ events: EventDTO[]; total: number }> {
-  await connection();
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("events");
+
   const page = Math.max(1, options?.page ?? 1);
   const limit = Math.max(1, Math.min(50, options?.limit ?? 20));
   const category = options?.category;
 
   if (!isDatabaseConfigured()) {
-    const filtered = category && category !== "All"
-      ? SAMPLE_EVENTS.filter((e) => e.category === category)
-      : SAMPLE_EVENTS;
+    const filtered =
+      category && category !== "All"
+        ? SAMPLE_EVENTS.filter((e) => e.category === category)
+        : SAMPLE_EVENTS;
     const start = (page - 1) * limit;
     return {
       events: filtered.slice(start, start + limit),
@@ -86,20 +97,30 @@ export async function getPublishedEvents(options?: {
     }
     const [docs, total] = await Promise.all([
       Event.find(query)
+        .select("-galleryImages")
         .sort({ date: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .lean(),
       Event.countDocuments(query),
     ]);
-    return { events: serializeDoc<EventDTO[]>(docs), total };
+    return {
+      events: serializeDoc<EventDTO[]>(docs).map((e) => ({
+        ...e,
+        galleryImages: e.galleryImages ?? [],
+      })),
+      total,
+    };
   } catch {
     return { events: [], total: 0 };
   }
 }
 
 export async function getUpcomingEvents(limit = 3): Promise<EventDTO[]> {
-  await connection();
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("events");
+
   const now = new Date();
   if (!isDatabaseConfigured()) {
     return SAMPLE_EVENTS.filter((e) => new Date(e.date) >= now)
@@ -113,17 +134,24 @@ export async function getUpcomingEvents(limit = 3): Promise<EventDTO[]> {
       status: "published",
       date: { $gte: now },
     })
+      .select("-galleryImages")
       .sort({ date: 1 })
       .limit(limit)
       .lean();
-    return serializeDoc<EventDTO[]>(docs);
+    return serializeDoc<EventDTO[]>(docs).map((e) => ({
+      ...e,
+      galleryImages: e.galleryImages ?? [],
+    }));
   } catch {
     return [];
   }
 }
 
 export async function getEventBySlug(slug: string): Promise<EventDTO | null> {
-  await connection();
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("events", `event:${slug}`);
+
   if (!isDatabaseConfigured()) {
     return SAMPLE_EVENTS.find((e) => e.slug === slug) ?? null;
   }
@@ -142,15 +170,19 @@ export async function getPublishedBlogs(options?: {
   limit?: number;
   category?: string;
 }): Promise<{ blogs: BlogDTO[]; total: number }> {
-  await connection();
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("blogs");
+
   const page = Math.max(1, options?.page ?? 1);
   const limit = Math.max(1, Math.min(50, options?.limit ?? 12));
   const category = options?.category;
 
   if (!isDatabaseConfigured()) {
-    const filtered = category && category !== "All"
-      ? SAMPLE_BLOGS.filter((b) => b.category === category)
-      : SAMPLE_BLOGS;
+    const filtered =
+      category && category !== "All"
+        ? SAMPLE_BLOGS.filter((b) => b.category === category)
+        : SAMPLE_BLOGS;
     const start = (page - 1) * limit;
     return {
       blogs: filtered.slice(start, start + limit),
@@ -166,20 +198,30 @@ export async function getPublishedBlogs(options?: {
     }
     const [docs, total] = await Promise.all([
       Blog.find(query)
+        .select("-content")
         .sort({ publishedAt: -1, createdAt: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .lean(),
       Blog.countDocuments(query),
     ]);
-    return { blogs: serializeDoc<BlogDTO[]>(docs), total };
+    return {
+      blogs: serializeDoc<BlogDTO[]>(docs).map((b) => ({
+        ...b,
+        content: b.content ?? "",
+      })),
+      total,
+    };
   } catch {
     return { blogs: [], total: 0 };
   }
 }
 
 export async function getBlogBySlug(slug: string): Promise<BlogDTO | null> {
-  await connection();
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("blogs", `blog:${slug}`);
+
   if (!isDatabaseConfigured()) {
     return SAMPLE_BLOGS.find((b) => b.slug === slug) ?? null;
   }
@@ -198,15 +240,19 @@ export async function getGalleryImages(options?: {
   limit?: number;
   album?: string;
 }): Promise<{ images: GalleryImageDTO[]; total: number }> {
-  await connection();
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("gallery");
+
   const page = Math.max(1, options?.page ?? 1);
   const limit = Math.max(1, Math.min(60, options?.limit ?? 24));
   const album = options?.album;
 
   if (!isDatabaseConfigured()) {
-    const filtered = album && album !== "All"
-      ? SAMPLE_GALLERY.filter((g) => g.album === album)
-      : SAMPLE_GALLERY;
+    const filtered =
+      album && album !== "All"
+        ? SAMPLE_GALLERY.filter((g) => g.album === album)
+        : SAMPLE_GALLERY;
     const start = (page - 1) * limit;
     return {
       images: filtered.slice(start, start + limit),

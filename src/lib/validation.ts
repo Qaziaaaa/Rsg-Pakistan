@@ -26,7 +26,7 @@ export const contactSchema = z.object({
     .trim()
     .min(10, "Message must be at least 10 characters.")
     .max(4000, "Message cannot exceed 4000 characters."),
-  website: z.string().max(0).optional(), // Honeypot field
+  website: z.string().max(200).optional(), // Honeypot field (handled silently in API route)
 });
 
 const mediaAssetSchema = z.object({

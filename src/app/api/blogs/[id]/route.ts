@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
+import { revalidateTag } from "next/cache";
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/db";
 import { Blog } from "@/models/Blog";
 import { getAdminSession } from "@/lib/auth";
+import { deleteImageFromCloudinary } from "@/lib/cloudinary";
 import { blogSchema, slugify } from "@/lib/validation";
 
 export async function GET(
@@ -65,7 +67,13 @@ export async function PATCH(
 
     const updatePayload: Record<string, unknown> = { ...parsed.data };
     if (parsed.data.slug) {
-      updatePayload.slug = slugify(parsed.data.slug);
+      const baseSlug = slugify(parsed.data.slug);
+      let candidate = baseSlug;
+      let suffix = 1;
+      while (await Blog.exists({ slug: candidate, _id: { $ne: id } })) {
+        candidate = `${baseSlug}-${suffix++}`;
+      }
+      updatePayload.slug = candidate;
     }
     if (parsed.data.status === "published" && !existing.publishedAt) {
       updatePayload.publishedAt = new Date();
@@ -74,6 +82,12 @@ export async function PATCH(
     const updated = await Blog.findByIdAndUpdate(id, updatePayload, {
       new: true,
     }).lean();
+
+    revalidateTag("blogs", { expire: 0 });
+    revalidateTag(`blog:${existing.slug}`, { expire: 0 });
+    if (updated && updated.slug !== existing.slug) {
+      revalidateTag(`blog:${updated.slug}`, { expire: 0 });
+    }
 
     return NextResponse.json({ blog: updated }, { status: 200 });
   } catch (error) {
@@ -102,6 +116,11 @@ export async function DELETE(
     if (!deleted) {
       return NextResponse.json({ error: "Blog post not found." }, { status: 404 });
     }
+    if (deleted.featuredImage?.publicId) {
+      await deleteImageFromCloudinary(deleted.featuredImage.publicId).catch(() => {});
+    }
+    revalidateTag("blogs", { expire: 0 });
+    revalidateTag(`blog:${deleted.slug}`, { expire: 0 });
     return NextResponse.json({ ok: true }, { status: 200 });
   } catch (error) {
     console.error("DELETE /api/blogs/[id] error:", error);

@@ -78,43 +78,43 @@ async function HomeDynamicSections() {
             : "min-h-[calc(100svh-4.375rem)]"
         }`}
       >
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-14">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-10">
           <div className="lg:col-span-7">
             <p className="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.16em] text-[#087A35] uppercase">
               <span className="h-0.5 w-6 bg-[#087A35]" aria-hidden="true" />
               {settings.organizationTagline || "ISCB-SC RSG PAKISTAN"}
             </p>
 
-            <h1 className="hero-display mt-4 font-extrabold text-[#111111]">
+            <h1 className="hero-display mt-3 font-extrabold text-[#111111]">
               Decoding Life.
-              <span className="mt-1 block text-[#087A35]">
+              <span className="mt-0.5 block text-[#087A35]">
                 Building Pakistan&apos;s Bioinformatics Future.
               </span>
             </h1>
 
-            <p className="prose-pretty mt-4 max-w-[52ch] text-sm leading-relaxed text-[#4B5563] sm:text-base">
+            <p className="prose-pretty mt-3 max-w-[52ch] text-sm leading-relaxed text-[#4B5563] sm:text-base">
               The official ISCB Student Council regional group in Pakistan.
               Hands-on workshops, open seminars, and university chapters for
               students advancing computational biology.
             </p>
 
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <Link
                 href="/events"
-                className="btn-clay-primary w-full px-6 py-3.5 text-sm sm:w-auto"
+                className="btn-clay-primary w-full px-5 py-3 text-sm sm:w-auto"
               >
                 Explore Upcoming Events
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/about"
-                className="btn-clay-secondary w-full px-6 py-3.5 text-sm sm:w-auto"
+                className="btn-clay-secondary w-full px-5 py-3 text-sm sm:w-auto"
               >
                 About Our Community
               </Link>
             </div>
 
-            <dl className="tabular-nums-std mt-8 grid grid-cols-3 gap-6 border-t border-[#087A35]/12 pt-6 sm:max-w-md">
+            <dl className="tabular-nums-std mt-6 grid grid-cols-3 gap-4 border-t border-[#087A35]/12 pt-4 sm:max-w-md">
               <div>
                 <dd className="text-xl font-extrabold tracking-tight text-[#111111] sm:text-2xl">
                   500<span className="text-[#087A35]">+</span>
@@ -162,48 +162,46 @@ async function HomeDynamicSections() {
       </section>
 
       {/* PRIORITY 2: UPCOMING EVENTS */}
-      <section className="bg-white py-18 sm:py-22">
+      <section className="scroll-mt-16 bg-white py-6 sm:py-7 lg:py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div className="max-w-xl">
-              <p className="text-xs font-semibold tracking-wider text-[#087A35] uppercase">
+              <p className="text-[11px] font-semibold tracking-wider text-[#087A35] uppercase">
                 Live &amp; Upcoming
               </p>
-              <h2 className="heading-balance mt-2 text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
+              <h2 className="heading-balance mt-0.5 text-xl font-extrabold tracking-tight text-[#111111] sm:text-2xl">
                 What&apos;s Happening Next
               </h2>
-              <p className="prose-pretty mt-2.5 text-base text-[#6B7280]">
-                Join interactive webinars, hands-on workshops, and seminars
-                designed for students at every level.
+              <p className="prose-pretty mt-0.5 text-xs text-[#6B7280] sm:text-sm">
+                Interactive webinars, hands-on workshops, and seminars for students.
               </p>
             </div>
             <Link
               href="/events"
-              className="btn-clay-secondary self-start px-5 py-2.5 text-sm sm:self-auto"
+              className="btn-clay-secondary self-start px-3.5 py-2 text-xs sm:self-auto"
             >
               All Events
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
 
           {upcomingEvents.length === 0 ? (
-            <div className="mt-10 rounded-2xl border border-[#087A35]/12 bg-[#F7F9F7] px-6 py-14 text-center">
-              <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#EAF4EC] text-[#087A35]">
-                <Calendar className="h-6 w-6" aria-hidden="true" />
+            <div className="mt-4 rounded-2xl border border-[#087A35]/12 bg-[#F7F9F7] px-6 py-8 text-center">
+              <div className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF4EC] text-[#087A35]">
+                <Calendar className="h-5 w-5" aria-hidden="true" />
               </div>
-              <p className="mt-4 text-base font-semibold text-[#111111] sm:text-lg">
-                Something exciting is in the works. Check back soon for our
-                upcoming community events.
+              <p className="mt-2.5 text-sm font-semibold text-[#111111]">
+                Something exciting is in the works. Check back soon for upcoming events.
               </p>
               <Link
                 href="/events"
-                className="btn-clay-primary mt-6 px-5 py-2.5 text-sm"
+                className="btn-clay-primary mt-4 px-4 py-2 text-xs"
               >
                 Explore Past Events
               </Link>
             </div>
           ) : (
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {upcomingEvents.map((event) => (
                 <EventCard key={event._id} event={event} />
               ))}
@@ -213,18 +211,18 @@ async function HomeDynamicSections() {
       </section>
 
       {/* PRIORITY 3: CORE VALUE PILLARS */}
-      <section className="section-defer border-y border-[#087A35]/10 bg-[#F7F9F7] py-18 sm:py-22">
+      <section className="section-defer scroll-mt-16 border-y border-[#087A35]/10 bg-[#F7F9F7] py-6 sm:py-7 lg:py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionReveal className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wider text-[#087A35] uppercase">
+            <p className="text-[11px] font-semibold tracking-wider text-[#087A35] uppercase">
               Why Join Us
             </p>
-            <h2 className="heading-balance mt-2 text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
+            <h2 className="heading-balance mt-0.5 text-xl font-extrabold tracking-tight text-[#111111] sm:text-2xl">
               Built for Curious Minds in Bioinformatics
             </h2>
           </MotionReveal>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
             {[
               {
                 icon: BookOpen,
@@ -246,14 +244,14 @@ async function HomeDynamicSections() {
               },
             ].map((item, idx) => (
               <MotionReveal key={item.title} delay={idx * 0.06}>
-                <div className="flex h-full flex-col rounded-2xl border border-[#087A35]/10 bg-white p-7 shadow-2xs transition-colors hover:border-[#087A35]/25">
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF4EC] text-[#087A35]">
-                    <item.icon className="h-5 w-5" strokeWidth={1.85} aria-hidden="true" />
+                <div className="flex h-full flex-col rounded-2xl border border-[#087A35]/10 bg-white p-4 shadow-2xs transition-colors hover:border-[#087A35]/25 sm:p-5">
+                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF4EC] text-[#087A35]">
+                    <item.icon className="h-4 w-4" strokeWidth={1.85} aria-hidden="true" />
                   </div>
-                  <h3 className="mt-5 text-lg font-bold text-[#111111]">
+                  <h3 className="mt-3 text-base font-bold text-[#111111]">
                     {item.title}
                   </h3>
-                  <p className="prose-pretty mt-2 text-sm leading-relaxed text-[#6B7280] sm:text-base">
+                  <p className="prose-pretty mt-1 text-xs leading-relaxed text-[#6B7280] sm:text-sm">
                     {item.description}
                   </p>
                 </div>
@@ -264,62 +262,61 @@ async function HomeDynamicSections() {
       </section>
 
       {/* PRIORITY 4: UNIVERSITY CHAPTERS */}
-      <section className="section-defer bg-white py-18 sm:py-22">
+      <section className="section-defer scroll-mt-16 bg-white py-6 sm:py-7 lg:py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div className="max-w-xl">
-              <p className="text-xs font-semibold tracking-wider text-[#087A35] uppercase">
+              <p className="text-[11px] font-semibold tracking-wider text-[#087A35] uppercase">
                 Campus Network
               </p>
-              <h2 className="heading-balance mt-2 text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
+              <h2 className="heading-balance mt-0.5 text-xl font-extrabold tracking-tight text-[#111111] sm:text-2xl">
                 University Chapters Across Pakistan
               </h2>
-              <p className="prose-pretty mt-2.5 text-base text-[#6B7280]">
-                Student-led chapters bringing study circles and computational
-                biology workshops to campuses nationwide.
+              <p className="prose-pretty mt-0.5 text-xs text-[#6B7280] sm:text-sm">
+                Student-led chapters bringing computational biology workshops to campuses nationwide.
               </p>
             </div>
             <Link
               href="/about#chapters"
-              className="btn-clay-secondary self-start px-5 py-2.5 text-sm sm:self-auto"
+              className="btn-clay-secondary self-start px-3.5 py-2 text-xs sm:self-auto"
             >
               View All Chapters
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
             {UNIVERSITY_CHAPTERS.slice(0, 3).map((chapter, idx) => (
               <MotionReveal key={chapter.university} delay={idx * 0.05}>
                 <div className="clay-card flex h-full flex-col overflow-hidden rounded-2xl border border-[#087A35]/12 bg-[#F7F9F7]">
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EAF4EC]">
+                  <div className="relative h-40 w-full overflow-hidden bg-[#EAF4EC] lg:h-36">
                     <ChapterImage
                       src={chapter.image}
                       alt={`${chapter.fullName} campus`}
                       label={chapter.university}
                     />
-                    <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-[#064421] shadow-xs">
+                    <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-[#064421] shadow-xs">
                       <MapPin className="h-3 w-3 text-[#087A35]" aria-hidden="true" />
                       {chapter.city}
                     </span>
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between p-5">
+                  <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-4">
                     <div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1.5">
                         <GraduationCap
                           className="h-4 w-4 shrink-0 text-[#087A35]"
                           aria-hidden="true"
                         />
-                        <h3 className="text-base font-bold text-[#111111]">
+                        <h3 className="text-sm font-bold text-[#111111] sm:text-base">
                           {chapter.university}
                         </h3>
                       </div>
-                      <p className="mt-1 text-xs text-[#6B7280]">
+                      <p className="mt-0.5 text-xs text-[#6B7280] truncate">
                         {chapter.fullName}
                       </p>
                     </div>
-                    <p className="mt-3.5 border-t border-[#087A35]/10 pt-3 text-xs font-semibold text-[#087A35]">
+                    <p className="mt-2.5 border-t border-[#087A35]/10 pt-2 text-xs font-semibold text-[#087A35] truncate">
                       {chapter.focus}
                     </p>
                   </div>
@@ -331,26 +328,26 @@ async function HomeDynamicSections() {
       </section>
 
       {/* PRIORITY 5: COMMUNITY IN ACTION */}
-      <section className="section-defer border-y border-[#087A35]/10 bg-[#F7F9F7] py-18 sm:py-22">
+      <section className="section-defer scroll-mt-16 border-y border-[#087A35]/10 bg-[#F7F9F7] py-6 sm:py-7 lg:py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="grid items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="text-xs font-semibold tracking-wider text-[#087A35] uppercase">
+              <p className="text-[11px] font-semibold tracking-wider text-[#087A35] uppercase">
                 Community Moments
               </p>
-              <h2 className="heading-balance mt-2 text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
+              <h2 className="heading-balance mt-0.5 text-xl font-extrabold tracking-tight text-[#111111] sm:text-2xl">
                 Learning Beyond the Classroom
               </h2>
-              <p className="prose-pretty mt-3.5 text-base leading-relaxed text-[#6B7280]">
+              <p className="prose-pretty mt-2 text-xs leading-relaxed text-[#6B7280] sm:text-sm">
                 From hands-on coding sessions to national webinars and student
                 symposia, explore how our community brings computational biology
                 to life.
               </p>
 
-              <div className="mt-7">
+              <div className="mt-4">
                 <Link
                   href="/gallery"
-                  className="btn-clay-primary px-6 py-3 text-sm sm:text-base"
+                  className="btn-clay-primary px-5 py-2.5 text-xs sm:text-sm"
                 >
                   Explore Gallery
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -358,13 +355,13 @@ async function HomeDynamicSections() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3.5 sm:gap-4 lg:col-span-7">
+            <div className="grid grid-cols-2 gap-2.5 lg:col-span-7">
               {activityImages.slice(0, 3).map((img, i) => (
                 <Link
                   key={img._id}
                   href="/gallery"
                   className={`group relative overflow-hidden rounded-2xl border border-[#087A35]/12 bg-[#EAF4EC] ${
-                    i === 0 ? "col-span-2 aspect-[16/9]" : "aspect-[4/3]"
+                    i === 0 ? "col-span-2 h-40 sm:h-44 lg:h-40" : "h-32 sm:h-36 lg:h-32"
                   }`}
                 >
                   <Image
@@ -380,11 +377,11 @@ async function HomeDynamicSections() {
                     }
                     className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#111111]/75 via-[#111111]/25 to-transparent p-4">
-                    <p className="text-sm font-semibold text-white">
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#111111]/75 via-[#111111]/25 to-transparent p-2.5 sm:p-3">
+                    <p className="text-xs font-semibold text-white">
                       {img.title}
                     </p>
-                    <p className="text-xs text-[#EAF4EC]/90">{img.album}</p>
+                    <p className="text-[11px] text-[#EAF4EC]/90">{img.album}</p>
                   </div>
                 </Link>
               ))}
@@ -394,31 +391,30 @@ async function HomeDynamicSections() {
       </section>
 
       {/* PRIORITY 6: LATEST STORIES & GUIDES (BLOGS) */}
-      <section className="section-defer bg-white py-18 sm:py-22">
+      <section className="section-defer scroll-mt-16 bg-white py-6 sm:py-7 lg:py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div className="max-w-xl">
-              <p className="text-xs font-semibold tracking-wider text-[#087A35] uppercase">
+              <p className="text-[11px] font-semibold tracking-wider text-[#087A35] uppercase">
                 Editorial &amp; Guides
               </p>
-              <h2 className="heading-balance mt-2 text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
+              <h2 className="heading-balance mt-0.5 text-xl font-extrabold tracking-tight text-[#111111] sm:text-2xl">
                 Insights, Ideas &amp; Stories
               </h2>
-              <p className="prose-pretty mt-2.5 text-base text-[#6B7280]">
-                Student roadmaps, bioinformatics tutorials, and reflections from
-                our community.
+              <p className="prose-pretty mt-0.5 text-xs text-[#6B7280] sm:text-sm">
+                Student roadmaps, bioinformatics tutorials, and reflections from our community.
               </p>
             </div>
             <Link
               href="/blogs"
-              className="btn-clay-secondary self-start px-5 py-2.5 text-sm sm:self-auto"
+              className="btn-clay-secondary self-start px-3.5 py-2 text-xs sm:self-auto"
             >
               All Articles
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {latestBlogs.map((blog) => (
               <BlogCard key={blog._id} blog={blog} />
             ))}
@@ -427,7 +423,7 @@ async function HomeDynamicSections() {
       </section>
 
       {/* PRIORITY 7: FOCUSED FINAL CALL TO ACTION */}
-      <section className="section-defer bg-molecular-dark py-18 text-white sm:py-22">
+      <section className="section-defer scroll-mt-16 bg-molecular-dark py-10 text-white sm:py-12">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="heading-balance text-3xl font-extrabold tracking-tight sm:text-4xl">
             Be Part of the Scientific Conversation.

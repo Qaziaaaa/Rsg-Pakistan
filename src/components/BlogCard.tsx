@@ -15,7 +15,7 @@ export function BlogCard({ blog }: { blog: BlogDTO }) {
     <article className="clay-card group flex flex-col overflow-hidden rounded-2xl border border-[#087A35]/12 bg-white">
       <Link
         href={`/blogs/${blog.slug}`}
-        className="relative block h-40 w-full overflow-hidden bg-[#EAF4EC] lg:h-36"
+        className="card-media-fluid relative block w-full overflow-hidden bg-[#EAF4EC]"
         tabIndex={-1}
         aria-hidden="true"
       >
@@ -33,30 +33,30 @@ export function BlogCard({ blog }: { blog: BlogDTO }) {
         </span>
       </Link>
 
-      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
-        <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-[#6B7280]">
-          <span className="inline-flex items-center gap-1">
-            <Calendar className="h-3 w-3 text-[#087A35]" aria-hidden="true" />
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#6B7280]">
+          <span className="inline-flex items-center gap-1.5">
+            <Calendar className="h-3.5 w-3.5 text-[#087A35]" aria-hidden="true" />
             {formattedDate}
           </span>
           <span className="truncate">{blog.author}</span>
         </div>
 
-        <h3 className="heading-balance mt-1.5 line-clamp-2 text-sm font-bold leading-snug text-[#111111] transition-colors group-hover:text-[#087A35] sm:text-base">
+        <h3 className="heading-balance mt-2.5 line-clamp-2 text-base font-bold leading-snug text-[#111111] transition-colors group-hover:text-[#087A35] sm:text-lg">
           <Link href={`/blogs/${blog.slug}`}>{blog.title}</Link>
         </h3>
 
-        <p className="prose-pretty mt-1 line-clamp-2 flex-1 text-xs leading-relaxed text-[#6B7280]">
+        <p className="prose-pretty mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-[#6B7280]">
           {blog.excerpt}
         </p>
 
-        <div className="mt-3 border-t border-[#EAF4EC] pt-2.5">
+        <div className="mt-4 border-t border-[#EAF4EC] pt-3.5">
           <Link
             href={`/blogs/${blog.slug}`}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#087A35] transition-all group-hover:gap-2.5"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#087A35] transition-all group-hover:gap-2.5"
           >
             Read article
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

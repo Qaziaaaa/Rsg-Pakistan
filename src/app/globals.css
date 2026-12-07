@@ -69,10 +69,36 @@ button {
 }
 
 .hero-display {
-  font-size: clamp(1.75rem, 1.25rem + 1.9vw, 2.85rem);
+  font-size: clamp(2rem, 1.35rem + 2.2vw, 3.25rem);
   line-height: 1.08;
   letter-spacing: -0.025em;
   text-wrap: balance;
+}
+
+/* Full-viewport section framing on laptops/desktops: 1 section = 1 clean screen */
+.landing-section {
+  scroll-margin-top: 4.375rem;
+  padding-block: clamp(3rem, 6dvh, 4.5rem);
+}
+
+@media (min-width: 1024px) {
+  .landing-section {
+    min-height: calc(100dvh - 4.375rem);
+    display: flex;
+    align-items: center;
+    padding-block: clamp(1.5rem, 3.2dvh, 3.25rem);
+  }
+}
+
+.card-media-fluid {
+  aspect-ratio: 16 / 10;
+}
+
+@media (min-width: 1024px) {
+  .card-media-fluid {
+    aspect-ratio: auto;
+    height: clamp(9rem, 23dvh, 13.5rem);
+  }
 }
 
 .tabular-nums-std {
@@ -259,7 +285,7 @@ dialog::backdrop {
 /* Skip off-screen layout/paint work until scrolled into view */
 .section-defer {
   content-visibility: auto;
-  contain-intrinsic-size: auto 360px;
+  contain-intrinsic-size: auto 700px;
 }
 
 /* Accessible visually hidden utility */

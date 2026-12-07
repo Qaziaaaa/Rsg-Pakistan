@@ -6,7 +6,8 @@ import {
   MailOpen,
   Trash2,
   Search,
-  Reply,
+  Copy,
+  Check,
   CheckCircle2,
 } from "lucide-react";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
@@ -18,6 +19,7 @@ export default function AdminMessagesPage() {
   const [filter, setFilter] = useState<"all" | "unread" | "read">("all");
   const [search, setSearch] = useState("");
   const [banner, setBanner] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<ContactMessageDTO | null>(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -29,6 +31,19 @@ export default function AdminMessagesPage() {
       })
       .finally(() => setLoading(false));
   }, []);
+
+  const copyEmail = async (msg: ContactMessageDTO) => {
+    try {
+      await navigator.clipboard.writeText(msg.email);
+      setCopiedId(msg._id);
+      setBanner(`Copied ${msg.email} to clipboard.`);
+      setTimeout(() => {
+        setCopiedId((prev) => (prev === msg._id ? null : prev));
+      }, 2000);
+    } catch {
+      setBanner(`Sender email: ${msg.email}`);
+    }
+  };
 
   const toggleRead = async (msg: ContactMessageDTO) => {
     const res = await fetch(`/api/contact/${msg._id}`, {
@@ -189,13 +204,23 @@ export default function AdminMessagesPage() {
                 </div>
 
                 <div className="flex shrink-0 flex-wrap gap-2">
-                  <a
-                    href={`mailto:${msg.email}?subject=${encodeURIComponent(`Re: ${msg.subject}`)}`}
-                    className="btn-clay-primary px-3 py-2 text-xs"
+                  <button
+                    type="button"
+                    onClick={() => copyEmail(msg)}
+                    className="btn-clay-secondary px-3 py-2 text-xs"
                   >
-                    <Reply className="h-3.5 w-3.5" aria-hidden="true" />
-                    Reply
-                  </a>
+                    {copiedId === msg._id ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[#087A35]" aria-hidden="true" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        Copy Email
+                      </>
+                    )}
+                  </button>
                   <button
                     type="button"
                     onClick={() => toggleRead(msg)}
